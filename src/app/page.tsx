@@ -9,7 +9,7 @@ import { SectionHeader } from "@/components/section-header";
 import { Timeline } from "@/components/timeline";
 import { MotionDiv, MotionSection, MotionA } from "@/components/motion";
 import { useScroll, useTransform, motion } from "framer-motion";
-import { Mail, Cpu, GraduationCap, ChevronDown, FolderGit2, Rocket, Users } from "lucide-react";
+import { Mail, Cpu, GraduationCap, ChevronDown, FolderGit2, Rocket, Users, Github } from "lucide-react";
 import {
   coreProjects,
   ventures,
@@ -127,6 +127,15 @@ export default function Home() {
             >
               <Cpu className="w-4 h-4 sm:w-5 sm:h-5" /> Embedded Systems Engineer
             </MotionDiv>
+            <MotionA
+              href="https://github.com/lmwmason"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -6, scale: 1.05 }}
+              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20 text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-lg"
+            >
+              <Github className="w-4 h-4 sm:w-5 sm:h-5" /> GitHub
+            </MotionA>
             <MotionA
               href="mailto:lmw.hpc@gmail.com"
               whileHover={{ y: -6, scale: 1.05 }}
