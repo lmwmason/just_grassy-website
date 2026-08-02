@@ -1,0 +1,115 @@
+import Image from "next/image";
+import { ExternalLink, Github, FileText, Newspaper } from "lucide-react";
+import { MotionDiv } from "@/components/motion";
+import { StatusBadge } from "@/components/status-badge";
+import type { Project } from "@/types/content";
+
+export function ProjectCard({ project }: { project: Project }) {
+  const Icon = project.icon;
+  const hasLinks =
+    project.links?.github || project.links?.paper || project.links?.demo || project.links?.press;
+
+  return (
+    <MotionDiv
+      whileHover={{ y: -6 }}
+      className="group flex flex-col h-full rounded-3xl border border-primary/10 bg-card overflow-hidden shadow-sm transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
+    >
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-primary/10 to-primary/0 border-b border-primary/10 shrink-0">
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Icon className="w-10 h-10 sm:w-12 sm:h-12 text-primary/40" strokeWidth={1.5} />
+          </div>
+        )}
+        <div className="absolute top-3 left-3">
+          <StatusBadge status={project.status} />
+        </div>
+      </div>
+
+      <div className="flex flex-col flex-1 gap-3 p-5 sm:p-6">
+        <h3 className="text-base sm:text-lg font-black leading-snug group-hover:text-primary transition-colors">
+          {project.title}
+        </h3>
+
+        <p className="text-sm text-foreground/60 leading-relaxed">{project.summary}</p>
+
+        {project.statusNote && (
+          <p className="text-xs text-foreground/40 italic leading-relaxed">{project.statusNote}</p>
+        )}
+
+        <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2.5 py-1 rounded-full bg-primary/5 text-primary/80 text-[10px] font-bold uppercase tracking-wide"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex items-end justify-between gap-3 pt-3 mt-1 border-t border-primary/10 text-xs text-foreground/40 font-medium">
+          <div className="flex flex-col gap-0.5 min-w-0">
+            <span className="truncate">{project.role}</span>
+            {project.period && <span className="text-foreground/30">{project.period}</span>}
+          </div>
+          {hasLinks && (
+            <div className="flex items-center gap-1 shrink-0">
+              {project.links?.github && (
+                <a
+                  href={project.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors"
+                  aria-label="GitHub repository"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              )}
+              {project.links?.paper && (
+                <a
+                  href={project.links.paper}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors"
+                  aria-label="Paper"
+                >
+                  <FileText className="w-4 h-4" />
+                </a>
+              )}
+              {project.links?.demo && (
+                <a
+                  href={project.links.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors"
+                  aria-label="Demo"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
+              {project.links?.press && (
+                <a
+                  href={project.links.press}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors"
+                  aria-label="Press coverage"
+                >
+                  <Newspaper className="w-4 h-4" />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </MotionDiv>
+  );
+}

@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react";
 
 const lines = [
-  "they call me grass",
   "embedded systems & flight tech",
-  "building from scratch"
+  "Chungbuk Science High School",
+  "building reliable hardware from the ground up"
 ];
 
 export function TypingEffect() {
