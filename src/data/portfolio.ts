@@ -71,6 +71,7 @@ export const coreProjects: Project[] = [
     role: "Individual Research",
     tags: ["Autorotation", "Bio-inspired Design", "Aerodynamics"],
     status: "research",
+    links: { paper: "https://iesbj.vercel.app/papers/cmq0b42mi000004lbe30trqxb" },
     icon: Feather,
   },
   {
@@ -139,6 +140,16 @@ export const coreProjects: Project[] = [
     status: "completed",
     icon: Zap,
   },
+  {
+    slug: "ftc-decode",
+    title: "FTC Decode",
+    summary:
+      "Competing in the FIRST Tech Challenge (FTC) Decode season, building and programming a competition robot.",
+    role: "Team Project",
+    tags: ["FTC", "Robotics", "Competition"],
+    status: "in-progress",
+    icon: Gamepad2,
+  },
 ];
 
 export const ventures: Project[] = [
@@ -186,6 +197,7 @@ export const writing: Project[] = [
     role: "Founder & Operator",
     tags: ["Technical Journal", "Community", "Publishing"],
     status: "ongoing",
+    links: { demo: "https://iesbj.vercel.app/" },
     icon: Newspaper,
   },
 ];
@@ -199,6 +211,7 @@ export const platformProjects: Project[] = [
     role: "Team Project",
     tags: ["Platform Engineering", "GPU Infrastructure", "DevOps"],
     status: "in-progress",
+    links: { demo: "https://cbgpu.vercel.app/" },
     icon: Server,
   },
 ];
@@ -216,11 +229,6 @@ export const middleSchoolTimeline: TimelineEntry[] = [
       "Learned IMU fundamentals and applied drone gimbal stabilization principles to a numerically-integrated seismic response model for earthquake-resistant building design. Won a Merit Award (우수상) in the Physics category at the 69th Chungbuk Science Exhibition.",
     link: "https://www.inews365.com/news/article.html?no=777778",
     icon: Building2,
-  },
-  {
-    title: "FTC Decode",
-    description: "Competed in the FIRST Tech Challenge (FTC) Decode season.",
-    icon: Gamepad2,
   },
 ];
 
