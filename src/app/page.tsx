@@ -9,7 +9,9 @@ import { SectionHeader } from "@/components/section-header";
 import { Timeline } from "@/components/timeline";
 import { DragScroll } from "@/components/drag-scroll";
 import { CertificateCard } from "@/components/certificate-card";
-import { ScrollDrone } from "@/components/scroll-drone";
+import { SectionNav } from "@/components/section-nav";
+import { CountUp } from "@/components/count-up";
+import { Magnetic } from "@/components/magnetic";
 import { MotionDiv, MotionSection, MotionA } from "@/components/motion";
 import { useScroll, useTransform, motion } from "framer-motion";
 import { revealUp, springSnappy, springSoft } from "@/lib/motion-presets";
@@ -36,7 +38,11 @@ import {
 
 const stats = [
   { label: "Core Projects", val: String(coreProjects.length), icon: <FolderGit2 className="text-primary" /> },
-  { label: "Ventures", val: String(ventures.length), icon: <Rocket className="text-primary" /> },
+  {
+    label: "Ventures",
+    val: String(ventures.filter((v) => v.slug === "buildit").length),
+    icon: <Rocket className="text-primary" />,
+  },
   {
     label: "Team Collaborations",
     val: String(
@@ -44,7 +50,6 @@ const stats = [
     ),
     icon: <Users className="text-primary" />,
   },
-  { label: "IEEE Submission", val: "RA-L", icon: <Cpu className="text-primary" /> },
 ];
 
 export default function Home() {
@@ -82,7 +87,7 @@ export default function Home() {
         style={{ scaleX: scrollYProgress, transformOrigin: "0%" }}
       />
 
-      <ScrollDrone />
+      <SectionNav />
 
       <div className="relative z-10">
         <Navbar />
@@ -90,7 +95,7 @@ export default function Home() {
         {/* Profile / Hero Section */}
         <MotionSection
           style={{ opacity, scale }}
-          className="flex flex-col items-center justify-center text-center space-y-8 py-28 md:py-40 min-h-[85vh]"
+          className="relative flex flex-col items-center justify-center text-center space-y-8 py-28 md:py-40 min-h-[85vh]"
         >
           <MotionDiv
             initial={{ scale: 0 }}
@@ -131,33 +136,23 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2">
-            <MotionDiv
-              whileHover={{ y: -3 }}
-              transition={springSnappy}
-              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-primary text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
-            >
+            <Magnetic className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-primary text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate cursor-default">
               <Cpu className="w-4 h-4 sm:w-5 sm:h-5" /> Embedded Systems Engineer
-            </MotionDiv>
-            <MotionA
+            </Magnetic>
+            <Magnetic
               href="https://github.com/lmwmason"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.96 }}
-              transition={springSnappy}
               className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-foreground text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
             >
               <Github className="w-4 h-4 sm:w-5 sm:h-5" /> GitHub
-            </MotionA>
-            <MotionA
+            </Magnetic>
+            <Magnetic
               href="mailto:lmw.hpc@gmail.com"
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.96 }}
-              transition={springSnappy}
               className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-primary text-white text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
             >
               <Mail className="w-4 h-4 sm:w-5 sm:h-5" /> lmw.hpc@gmail.com
-            </MotionA>
+            </Magnetic>
           </div>
 
           <motion.div
@@ -170,7 +165,7 @@ export default function Home() {
         </MotionSection>
 
         {/* Stats Section */}
-        <MotionSection {...revealUp} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 py-10 sm:py-12">
+        <MotionSection {...revealUp} className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 py-10 sm:py-12 max-w-2xl mx-auto">
           {stats.map((stat, i) => (
             <MotionDiv
               key={i}
@@ -179,7 +174,9 @@ export default function Home() {
               className="flex flex-col items-center gap-2 p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-elevate"
             >
               <div className="p-2 sm:p-3 rounded-xl bg-primary/5 mb-1">{stat.icon}</div>
-              <span className="text-2xl sm:text-3xl font-black tracking-tight">{stat.val}</span>
+              <span className="text-2xl sm:text-3xl font-black tracking-tight">
+                {/^\d+$/.test(stat.val) ? <CountUp value={Number(stat.val)} /> : stat.val}
+              </span>
               <span className="text-[10px] sm:text-xs uppercase tracking-widest text-foreground-muted font-bold text-center">
                 {stat.label}
               </span>
