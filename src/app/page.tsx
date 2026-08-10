@@ -3,13 +3,27 @@
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
-import { TypingEffect } from "@/components/typing-effect";
+import { RotatingTagline } from "@/components/rotating-tagline";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeader } from "@/components/section-header";
 import { Timeline } from "@/components/timeline";
+import { DragScroll } from "@/components/drag-scroll";
+import { CertificateCard } from "@/components/certificate-card";
+import { ScrollDrone } from "@/components/scroll-drone";
 import { MotionDiv, MotionSection, MotionA } from "@/components/motion";
 import { useScroll, useTransform, motion } from "framer-motion";
-import { Mail, Cpu, GraduationCap, ChevronDown, FolderGit2, Rocket, Users, Github } from "lucide-react";
+import { revealUp, springSnappy, springSoft } from "@/lib/motion-presets";
+import {
+  Mail,
+  Cpu,
+  GraduationCap,
+  ChevronDown,
+  FolderGit2,
+  Rocket,
+  Users,
+  Github,
+  MoveHorizontal,
+} from "lucide-react";
 import {
   coreProjects,
   ventures,
@@ -17,14 +31,8 @@ import {
   platformProjects,
   middleSchoolTimeline,
   techStack,
+  certificates,
 } from "@/data/portfolio";
-
-const fadeIn = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.8, ease: "easeOut" },
-} as const;
 
 const stats = [
   { label: "Core Projects", val: String(coreProjects.length), icon: <FolderGit2 className="text-primary" /> },
@@ -44,7 +52,7 @@ export default function Home() {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.1], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.1], [1, 0.95]);
+  const scale = useTransform(scrollYProgress, [0, 0.1], [1, 0.97]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -61,7 +69,7 @@ export default function Home() {
     >
       {/* Interactive Background Gradient */}
       <div
-        className="fixed inset-0 pointer-events-none opacity-[0.05] dark:opacity-[0.1] z-0"
+        className="fixed inset-0 pointer-events-none opacity-[0.04] dark:opacity-[0.08] z-0"
         style={{
           background: `radial-gradient(circle at ${mousePos.x}px ${mousePos.y}px, var(--primary) 0%, transparent 40%)`,
           transition: "background 0.2s ease-out",
@@ -70,9 +78,11 @@ export default function Home() {
 
       {/* Scroll Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 h-1 bg-primary z-[60]"
+        className="fixed top-0 left-0 h-[3px] bg-primary z-[60]"
         style={{ scaleX: scrollYProgress, transformOrigin: "0%" }}
       />
+
+      <ScrollDrone />
 
       <div className="relative z-10">
         <Navbar />
@@ -85,9 +95,9 @@ export default function Home() {
           <MotionDiv
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 100, delay: 0.2 }}
-            whileHover={{ rotate: 6, scale: 1.05 }}
-            className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 mb-2 rounded-[2.5rem] overflow-hidden border-4 border-primary/20 shadow-2xl shadow-primary/10 cursor-pointer transition-all duration-500"
+            transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.1 }}
+            whileHover={{ scale: 1.04 }}
+            className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 mb-2 rounded-[28px] overflow-hidden border border-border shadow-elevate cursor-pointer"
           >
             <Image
               src="/image.png"
@@ -100,30 +110,31 @@ export default function Home() {
           </MotionDiv>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.2 }}
             className="w-full space-y-4"
           >
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter">
               just_<span className="text-primary">grassy</span>
             </h1>
-            <div className="flex items-center justify-center gap-2 text-foreground/50 font-semibold text-sm sm:text-base">
+            <div className="flex items-center justify-center gap-2 text-foreground-muted font-semibold text-sm sm:text-base">
               <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
               Chungbuk Science High School
             </div>
-            <TypingEffect />
+            <RotatingTagline />
           </motion.div>
 
-          <p className="max-w-xl text-sm sm:text-base md:text-lg text-foreground/60 leading-relaxed px-4">
+          <p className="max-w-xl text-sm sm:text-base md:text-lg text-foreground-muted leading-relaxed px-4">
             I design and build embedded systems for flight and robotics — from circuit board to firmware to
             flight dynamics — and publish the process along the way.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2">
             <MotionDiv
-              whileHover={{ y: -6, scale: 1.05 }}
-              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-primary/10 border border-primary/20 text-primary text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-lg shadow-primary/5"
+              whileHover={{ y: -3 }}
+              transition={springSnappy}
+              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-primary text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
             >
               <Cpu className="w-4 h-4 sm:w-5 sm:h-5" /> Embedded Systems Engineer
             </MotionDiv>
@@ -131,22 +142,26 @@ export default function Home() {
               href="https://github.com/lmwmason"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ y: -6, scale: 1.05 }}
-              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20 text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-lg"
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.96 }}
+              transition={springSnappy}
+              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-foreground text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
             >
               <Github className="w-4 h-4 sm:w-5 sm:h-5" /> GitHub
             </MotionA>
             <MotionA
               href="mailto:lmw.hpc@gmail.com"
-              whileHover={{ y: -6, scale: 1.05 }}
-              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-primary text-white text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-lg"
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.96 }}
+              transition={springSnappy}
+              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-primary text-white text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
             >
               <Mail className="w-4 h-4 sm:w-5 sm:h-5" /> lmw.hpc@gmail.com
             </MotionA>
           </div>
 
           <motion.div
-            animate={{ y: [0, 10, 0] }}
+            animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 2 }}
             className="absolute bottom-6"
           >
@@ -155,12 +170,17 @@ export default function Home() {
         </MotionSection>
 
         {/* Stats Section */}
-        <MotionSection {...fadeIn} className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 py-16 sm:py-20 border-y border-primary/10">
+        <MotionSection {...revealUp} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 py-10 sm:py-12">
           {stats.map((stat, i) => (
-            <MotionDiv key={i} whileHover={{ scale: 1.08 }} className="flex flex-col items-center gap-2 p-2 sm:p-4">
-              <div className="p-2 sm:p-3 rounded-2xl bg-primary/5 border border-primary/10 mb-2">{stat.icon}</div>
-              <span className="text-2xl sm:text-3xl font-black">{stat.val}</span>
-              <span className="text-[10px] sm:text-xs uppercase tracking-widest text-foreground/40 font-bold text-center">
+            <MotionDiv
+              key={i}
+              whileHover={{ y: -4 }}
+              transition={springSoft}
+              className="flex flex-col items-center gap-2 p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-elevate"
+            >
+              <div className="p-2 sm:p-3 rounded-xl bg-primary/5 mb-1">{stat.icon}</div>
+              <span className="text-2xl sm:text-3xl font-black tracking-tight">{stat.val}</span>
+              <span className="text-[10px] sm:text-xs uppercase tracking-widest text-foreground-muted font-bold text-center">
                 {stat.label}
               </span>
             </MotionDiv>
@@ -168,7 +188,7 @@ export default function Home() {
         </MotionSection>
 
         {/* Core Projects */}
-        <MotionSection id="projects" {...fadeIn} className="py-24 sm:py-32 space-y-12">
+        <MotionSection id="projects" {...revealUp} className="py-24 sm:py-32 space-y-12">
           <SectionHeader
             eyebrow="01 — Core Projects"
             title={
@@ -186,7 +206,7 @@ export default function Home() {
         </MotionSection>
 
         {/* Ventures */}
-        <MotionSection id="ventures" {...fadeIn} className="py-24 sm:py-32 space-y-12">
+        <MotionSection id="ventures" {...revealUp} className="py-24 sm:py-32 space-y-12">
           <SectionHeader
             eyebrow="02 — Ventures"
             title={
@@ -204,7 +224,7 @@ export default function Home() {
         </MotionSection>
 
         {/* Writing & Community */}
-        <MotionSection id="writing" {...fadeIn} className="py-24 sm:py-32 space-y-12">
+        <MotionSection id="writing" {...revealUp} className="py-24 sm:py-32 space-y-12">
           <SectionHeader
             eyebrow="03 — Writing & Community"
             title={
@@ -222,7 +242,7 @@ export default function Home() {
         </MotionSection>
 
         {/* Platform / Team Projects */}
-        <MotionSection id="platform" {...fadeIn} className="py-24 sm:py-32 space-y-12">
+        <MotionSection id="platform" {...revealUp} className="py-24 sm:py-32 space-y-12">
           <SectionHeader
             eyebrow="04 — Platform & Team Projects"
             title={
@@ -240,7 +260,7 @@ export default function Home() {
         </MotionSection>
 
         {/* Middle School Journey */}
-        <MotionSection id="journey" {...fadeIn} className="py-24 sm:py-32 space-y-12">
+        <MotionSection id="journey" {...revealUp} className="py-24 sm:py-32 space-y-12">
           <SectionHeader
             eyebrow="05 — Where It Started"
             title={
@@ -256,7 +276,7 @@ export default function Home() {
         </MotionSection>
 
         {/* Tech Stack */}
-        <MotionSection id="stack" {...fadeIn} className="py-24 sm:py-32 space-y-16">
+        <MotionSection id="stack" {...revealUp} className="py-24 sm:py-32 space-y-16">
           <SectionHeader
             eyebrow="06 — Tech Stack"
             title={
@@ -269,20 +289,22 @@ export default function Home() {
             {techStack.map((category, idx) => (
               <MotionDiv
                 key={idx}
-                whileHover={{ y: -10, backgroundColor: "var(--card-hover)" }}
-                className="space-y-4 sm:space-y-6 p-6 sm:p-8 rounded-[2rem] bg-card border border-primary/5 transition-all duration-500 shadow-sm"
+                whileHover={{ y: -6 }}
+                transition={springSoft}
+                className="space-y-4 sm:space-y-6 p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-elevate"
               >
-                <div className="p-3 sm:p-4 rounded-2xl bg-background border border-primary/10 w-fit text-primary">
+                <div className="p-3 sm:p-4 rounded-xl bg-primary/5 w-fit text-primary">
                   <category.icon className="w-6 h-6" />
                 </div>
                 <h3 className="font-black text-lg sm:text-xl tracking-tight">{category.title}</h3>
                 <div className="flex flex-wrap gap-2">
                   {category.items.map((item) => (
                     <span
-                      key={item}
-                      className="px-3 py-1 rounded-full bg-primary/5 text-primary text-[8px] sm:text-[10px] font-bold uppercase tracking-widest"
+                      key={item.name}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/5 text-primary text-[8px] sm:text-[10px] font-bold uppercase tracking-widest"
                     >
-                      {item}
+                      <item.icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                      {item.name}
                     </span>
                   ))}
                 </div>
@@ -291,13 +313,44 @@ export default function Home() {
           </div>
         </MotionSection>
 
+        {/* Certificates */}
+        <MotionSection id="certificates" {...revealUp} className="py-24 sm:py-32 space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <SectionHeader
+              eyebrow="07 — Certificates"
+              title={
+                <>
+                  Always <span className="text-primary">Learning</span>
+                </>
+              }
+            />
+            {certificates.length > 1 && (
+              <div className="flex items-center gap-2 text-foreground-muted text-xs font-bold uppercase tracking-widest shrink-0">
+                <MoveHorizontal className="w-4 h-4" /> Drag to browse
+              </div>
+            )}
+          </div>
+          <DragScroll>
+            {certificates.map((certificate) => (
+              <CertificateCard key={certificate.slug} certificate={certificate} />
+            ))}
+          </DragScroll>
+        </MotionSection>
+
         {/* Connect Section */}
-        <footer id="connect" className="py-24 sm:py-32 mt-16 border-t border-primary/10 text-center space-y-12">
-          <MotionDiv {...fadeIn} className="space-y-6">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
+        <footer id="connect" className="py-24 sm:py-32 mt-16 border-t border-border text-center space-y-12">
+          <MotionDiv {...revealUp} className="space-y-6">
+            <MotionDiv
+              whileHover={{ scale: 1.05 }}
+              transition={springSoft}
+              className="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full overflow-hidden border border-border shadow-elevate"
+            >
+              <Image src="/profile.jpg" alt="just_grassy" fill sizes="112px" className="object-cover" />
+            </MotionDiv>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter">
               Let&apos;s <span className="text-primary">Talk</span>
             </h2>
-            <p className="text-foreground/50 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed px-4">
+            <p className="text-foreground-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed px-4">
               Open to research collaboration, hardware engineering opportunities, and questions about any of the
               projects above.
             </p>
@@ -305,9 +358,10 @@ export default function Home() {
 
           <MotionA
             href="mailto:lmw.hpc@gmail.com"
-            whileHover={{ y: -4, scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-3 px-6 sm:px-8 py-3 sm:py-4 rounded-2xl bg-primary text-white text-base sm:text-lg font-bold shadow-lg shadow-primary/20"
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.96 }}
+            transition={springSnappy}
+            className="inline-flex items-center gap-3 px-6 sm:px-8 py-3 sm:py-4 rounded-2xl bg-primary text-white text-base sm:text-lg font-bold shadow-elevate"
           >
             <Mail className="w-5 h-5" /> lmw.hpc@gmail.com
           </MotionA>
@@ -324,7 +378,8 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -3 }}
-                className="text-xs sm:text-sm font-semibold text-foreground/40 hover:text-primary transition-colors uppercase tracking-widest"
+                transition={springSnappy}
+                className="text-xs sm:text-sm font-semibold text-foreground-muted hover:text-primary transition-colors uppercase tracking-widest"
               >
                 {link.name}
               </MotionA>
@@ -332,7 +387,7 @@ export default function Home() {
           </div>
 
           <div className="pt-16 sm:pt-20 flex flex-col items-center gap-4">
-            <p className="text-[8px] sm:text-[10px] text-foreground/30 px-4">
+            <p className="text-[8px] sm:text-[10px] text-foreground-muted/70 px-4">
               © {new Date().getFullYear()} just_grassy.
             </p>
           </div>

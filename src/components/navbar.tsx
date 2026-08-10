@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
@@ -5,12 +9,30 @@ const links = [
   { href: "#ventures", label: "Ventures" },
   { href: "#writing", label: "Writing" },
   { href: "#stack", label: "Stack" },
+  { href: "#certificates", label: "Certs" },
   { href: "#connect", label: "Contact" },
 ];
 
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 backdrop-blur-md bg-white/70 dark:bg-black/70 border-b border-zinc-200 dark:border-zinc-800">
+    <motion.nav
+      animate={{
+        boxShadow: scrolled ? "0 1px 2px rgba(15,17,21,0.04), 0 8px 24px -8px rgba(15,17,21,0.12)" : "none",
+      }}
+      transition={{ type: "spring", stiffness: 200, damping: 30 }}
+      className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3.5 backdrop-blur-md border-b transition-colors duration-300 ${
+        scrolled ? "bg-background/85 border-border" : "bg-background/40 border-transparent"
+      }`}
+    >
       <a href="#" className="text-lg font-bold tracking-tight">
         just_<span className="text-primary">grassy</span>
       </a>
@@ -20,7 +42,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className="text-sm font-medium text-foreground-muted hover:text-primary transition-colors"
             >
               {link.label}
             </a>
@@ -28,6 +50,6 @@ export function Navbar() {
         </div>
         <ThemeToggle />
       </div>
-    </nav>
+    </motion.nav>
   );
 }

@@ -23,7 +23,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="relative rounded-xl p-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-all duration-300 overflow-hidden h-9 w-9 flex items-center justify-center"
+      className="relative rounded-xl p-2 bg-card border border-border hover:bg-card-hover transition-all duration-300 overflow-hidden h-9 w-9 flex items-center justify-center"
       aria-label="Toggle theme"
     >
       <div className="relative flex items-center justify-center h-5 w-5">

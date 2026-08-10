@@ -1,4 +1,8 @@
 import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+
+/** Any icon component (lucide-react or react-icons) rendered as className-only. */
+export type IconComponent = ComponentType<{ className?: string }>;
 
 export type ProjectStatus =
   | "completed"
@@ -29,8 +33,10 @@ export interface Project {
   /** Short clarifying context shown under the summary, e.g. reviewer outcome. */
   statusNote?: string;
   links?: ProjectLinks;
-  /** Path under /public. Omit to fall back to the icon tile. */
+  /** Path under /public. Omit to fall back to the icon tile. Full-bleed photo — use `logo` instead for a brand mark. */
   image?: string;
+  /** Path under /public. A square brand logo, rendered contained (not cropped) on a neutral panel. Takes priority over `image`. */
+  logo?: string;
   icon: LucideIcon;
 }
 
@@ -42,8 +48,24 @@ export interface TimelineEntry {
   link?: string;
 }
 
+export interface TechItem {
+  name: string;
+  icon: IconComponent;
+}
+
 export interface TechCategory {
   title: string;
   icon: LucideIcon;
-  items: string[];
+  items: TechItem[];
+}
+
+export interface Certificate {
+  slug: string;
+  title: string;
+  issuer: string;
+  /** Optional — only set when actually known. */
+  date?: string;
+  /** Path under /public. Omit to fall back to an icon tile. */
+  image?: string;
+  url?: string;
 }

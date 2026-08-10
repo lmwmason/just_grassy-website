@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ExternalLink, Github, FileText, Newspaper } from "lucide-react";
 import { MotionDiv } from "@/components/motion";
 import { StatusBadge } from "@/components/status-badge";
+import { springSoft } from "@/lib/motion-presets";
 import type { Project } from "@/types/content";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -12,10 +13,23 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <MotionDiv
       whileHover={{ y: -6 }}
-      className="group flex flex-col h-full rounded-3xl border border-primary/10 bg-card overflow-hidden shadow-sm transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
+      transition={springSoft}
+      className="group flex flex-col h-full rounded-2xl border border-border bg-card overflow-hidden shadow-elevate transition-shadow duration-300 hover:shadow-elevate-hover"
     >
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-primary/10 to-primary/0 border-b border-primary/10 shrink-0">
-        {project.image ? (
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-primary/5 border-b border-border shrink-0">
+        {project.logo ? (
+          <div className="absolute inset-0 p-8 sm:p-10">
+            <div className="relative w-full h-full">
+              <Image
+                src={project.logo}
+                alt={`${project.title} logo`}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-contain"
+              />
+            </div>
+          </div>
+        ) : project.image ? (
           <Image
             src={project.image}
             alt={project.title}
@@ -34,14 +48,14 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-col flex-1 gap-3 p-5 sm:p-6">
-        <h3 className="text-base sm:text-lg font-black leading-snug group-hover:text-primary transition-colors">
+        <h3 className="text-base sm:text-lg font-black leading-snug tracking-tight group-hover:text-primary transition-colors">
           {project.title}
         </h3>
 
-        <p className="text-sm text-foreground/60 leading-relaxed">{project.summary}</p>
+        <p className="text-sm text-foreground-muted leading-relaxed">{project.summary}</p>
 
         {project.statusNote && (
-          <p className="text-xs text-foreground/40 italic leading-relaxed">{project.statusNote}</p>
+          <p className="text-xs text-foreground-muted/80 italic leading-relaxed">{project.statusNote}</p>
         )}
 
         <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
@@ -55,10 +69,10 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="flex items-end justify-between gap-3 pt-3 mt-1 border-t border-primary/10 text-xs text-foreground/40 font-medium">
+        <div className="flex items-end justify-between gap-3 pt-3 mt-1 border-t border-border text-xs text-foreground-muted font-medium">
           <div className="flex flex-col gap-0.5 min-w-0">
             <span className="truncate">{project.role}</span>
-            {project.period && <span className="text-foreground/30">{project.period}</span>}
+            {project.period && <span className="text-foreground-muted/70">{project.period}</span>}
           </div>
           {hasLinks && (
             <div className="flex items-center gap-1 shrink-0">

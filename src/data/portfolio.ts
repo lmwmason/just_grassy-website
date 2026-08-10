@@ -20,9 +20,52 @@ import {
   Cpu,
   Wrench,
   Terminal,
+  TerminalSquare,
   Layers,
+  Joystick,
+  Box,
+  Navigation2,
+  Compass,
+  Activity,
+  Fan,
+  Radio,
+  Antenna,
+  BrainCircuit,
+  Sigma,
+  Factory,
+  Plane,
 } from "lucide-react";
-import type { Project, TimelineEntry, TechCategory } from "@/types/content";
+import {
+  SiC,
+  SiCplusplus,
+  SiPython,
+  SiStmicroelectronics,
+  SiEspressif,
+  SiArduino,
+  SiRaspberrypi,
+  SiKicad,
+  SiDji,
+  SiNvidia,
+  SiJupyter,
+  SiClaudecode,
+  SiGit,
+  SiDocker,
+  SiClion,
+  SiPycharm,
+  SiAndroidstudio,
+  SiPlatformio,
+  SiLatex,
+  SiReact,
+  SiFlutter,
+  SiNotion,
+  SiObsidian,
+  SiUbuntu,
+  SiArchlinux,
+  SiFedora,
+  SiKalilinux,
+} from "react-icons/si";
+import { FaSlack } from "react-icons/fa6";
+import type { Project, TimelineEntry, TechCategory, Certificate } from "@/types/content";
 
 /**
  * Core projects, ordered by the priority the author wants surfaced first.
@@ -118,6 +161,7 @@ export const coreProjects: Project[] = [
       github: "https://github.com/lmwmason/Cutist",
       demo: "https://youtu.be/mxRx_EhtYyg",
     },
+    logo: "/logos/cutist-logo.png",
     icon: Timer,
   },
   {
@@ -170,10 +214,16 @@ export const ventures: Project[] = [
     slug: "buildit",
     title: "BuildIt",
     summary:
-      "An educational platform that trains code-review skills for developers who rely heavily on AI-assisted (\"vibe\") coding.",
+      "An educational platform that fixes the code-review skill gap from AI-assisted (\"vibe\") coding, teaching top-down from real code to review fundamentals.",
     role: "Founder",
     tags: ["EdTech", "Web Platform", "Code Review"],
-    status: "in-development",
+    status: "in-progress",
+    statusNote: "Launched publicly on Product Hunt and X on August 6, 2026.",
+    links: {
+      demo: "https://www.builditcode.com/",
+      press: "https://www.producthunt.com/products/buildit-2?launch=buildit-2",
+    },
+    logo: "/logos/buildit-logo.png",
     icon: Code2,
   },
 ];
@@ -212,6 +262,7 @@ export const platformProjects: Project[] = [
     tags: ["Platform Engineering", "GPU Infrastructure", "DevOps"],
     status: "in-progress",
     links: { demo: "https://cbgpu.vercel.app/" },
+    logo: "/logos/cbgpu.png",
     icon: Server,
   },
 ];
@@ -226,9 +277,46 @@ export const middleSchoolTimeline: TimelineEntry[] = [
   {
     title: "IMU-Based Seismic Building Model",
     description:
-      "Learned IMU fundamentals and applied drone gimbal stabilization principles to a numerically-integrated seismic response model for earthquake-resistant building design. Won a Merit Award (우수상) in the Physics category at the 69th Chungbuk Science Exhibition.",
+      "Learned IMU fundamentals and applied drone gimbal stabilization principles to a numerically-integrated seismic response model for earthquake-resistant building design. Won a Merit Award in the Physics category at the 69th Chungbuk Science Exhibition.",
     link: "https://www.inews365.com/news/article.html?no=777778",
     icon: Building2,
+  },
+];
+
+/**
+ * Ordered newest first (left) to oldest (right) — the strip loads scrolled
+ * to the left by default, so the most recent certificate is what's seen
+ * first; older ones are revealed by dragging right. Prepend new entries
+ * to the front of this array as they're earned.
+ */
+export const certificates: Certificate[] = [
+  {
+    slug: "claude-code-in-action",
+    title: "Claude Code in Action",
+    issuer: "Anthropic",
+    date: "Aug 2026",
+    image: "/certificates/claude-code-in-action.jpg",
+  },
+  {
+    slug: "nypc-2025-round-2",
+    title: "NYPC 2025 — Round 2 Special Award",
+    issuer: "NEXON",
+    date: "Oct 2025",
+    image: "/certificates/nypc-2025-round2.jpg",
+  },
+  {
+    slug: "nypc-2025-round-1",
+    title: "NYPC 2025 — Round 1",
+    issuer: "NEXON",
+    date: "Oct 2025",
+    image: "/certificates/nypc-2025-round1.jpg",
+  },
+  {
+    slug: "sw-ai-education-essay-2023",
+    title: "SW·AI Education Essay Contest — Grand Prize",
+    issuer: "Ministry of Science and ICT / KOFAC",
+    date: "Oct 2023",
+    image: "/certificates/sw-ai-education-essay-2023.jpg",
   },
 ];
 
@@ -236,21 +324,91 @@ export const techStack: TechCategory[] = [
   {
     title: "Languages",
     icon: Terminal,
-    items: ["C", "C++", "Python", "LaTeX"],
+    items: [
+      { name: "C", icon: SiC },
+      { name: "C++", icon: SiCplusplus },
+      { name: "Python", icon: SiPython },
+    ],
   },
   {
     title: "Embedded",
     icon: Cpu,
-    items: ["STM32 (LL Drivers)", "STM32 HAL", "ESP32", "Raspberry Pi", "Arduino"],
+    items: [
+      { name: "STM32", icon: SiStmicroelectronics },
+      { name: "ESP32", icon: SiEspressif },
+      { name: "Arduino", icon: SiArduino },
+      { name: "Raspberry Pi", icon: SiRaspberrypi },
+      { name: "REV Control Hub", icon: Joystick },
+    ],
   },
   {
     title: "Hardware Design",
     icon: Layers,
-    items: ["KiCad", "JLCPCB", "Onshape"],
+    items: [
+      { name: "KiCad", icon: SiKicad },
+      { name: "JLCPCB", icon: Factory },
+      { name: "Onshape", icon: Box },
+    ],
   },
   {
-    title: "Flight & Build",
+    title: "Flight & Autonomy",
+    icon: Plane,
+    items: [
+      { name: "Pixhawk", icon: Navigation2 },
+      { name: "ArduPilot", icon: Compass },
+      { name: "Betaflight", icon: Activity },
+      { name: "DJI", icon: SiDji },
+      { name: "T-Motor", icon: Fan },
+      { name: "TBS", icon: Radio },
+      { name: "FrSky", icon: Antenna },
+      { name: "FPV Drone Builds", icon: Rocket },
+    ],
+  },
+  {
+    title: "AI & Compute",
+    icon: BrainCircuit,
+    items: [
+      { name: "NVIDIA RTX 5000", icon: SiNvidia },
+      { name: "CUDA", icon: CircuitBoard },
+      { name: "JupyterHub", icon: SiJupyter },
+      { name: "Claude Code", icon: SiClaudecode },
+      { name: "MATLAB & Simulink", icon: Sigma },
+    ],
+  },
+  {
+    title: "Dev Tools",
     icon: Wrench,
-    items: ["FPV Drone Builds", "CubeIDE", "PlatformIO"],
+    items: [
+      { name: "Git", icon: SiGit },
+      { name: "Docker", icon: SiDocker },
+      { name: "VS Code", icon: Code2 },
+      { name: "CLion", icon: SiClion },
+      { name: "PyCharm", icon: SiPycharm },
+      { name: "Android Studio", icon: SiAndroidstudio },
+      { name: "PlatformIO", icon: SiPlatformio },
+      { name: "LaTeX", icon: SiLatex },
+    ],
+  },
+  {
+    title: "Frameworks & Collab",
+    icon: Blocks,
+    items: [
+      { name: "React", icon: SiReact },
+      { name: "Flutter", icon: SiFlutter },
+      { name: "Notion", icon: SiNotion },
+      { name: "Slack", icon: FaSlack },
+      { name: "Obsidian", icon: SiObsidian },
+    ],
+  },
+  {
+    title: "Linux & Systems",
+    icon: TerminalSquare,
+    items: [
+      { name: "Ubuntu", icon: SiUbuntu },
+      { name: "Ubuntu Server", icon: SiUbuntu },
+      { name: "Arch Linux", icon: SiArchlinux },
+      { name: "Fedora Linux", icon: SiFedora },
+      { name: "Kali Linux", icon: SiKalilinux },
+    ],
   },
 ];
