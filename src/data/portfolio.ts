@@ -257,9 +257,9 @@ export const platformProjects: Project[] = [
     slug: "cbgpu",
     title: "cbgpu",
     summary:
-      "A unified platform for GPU rental and server deployment for school use, consolidating provisioning and access into a single workflow.",
+      "An all-in-one school life platform — GPU rental and server deployment alongside class timetables, self-study room applications, meal menus, discussion boards, study groups, and voting, all in one place.",
     role: "Team Project",
-    tags: ["Platform Engineering", "GPU Infrastructure", "DevOps"],
+    tags: ["Platform Engineering", "GPU Infrastructure", "School Life"],
     status: "in-progress",
     links: { demo: "https://cbgpu.vercel.app/" },
     logo: "/logos/cbgpu.png",
@@ -284,25 +284,17 @@ export const middleSchoolTimeline: TimelineEntry[] = [
 ];
 
 /**
- * Ordered newest first (left) to oldest (right) — the strip loads scrolled
- * to the left by default, so the most recent certificate is what's seen
- * first; older ones are revealed by dragging right. Prepend new entries
- * to the front of this array as they're earned.
+ * Ordered chronologically, oldest first (left) to newest (right) — matches
+ * the timeline convention used elsewhere on the site. Append new entries
+ * to the end of this array as they're earned.
  */
 export const certificates: Certificate[] = [
   {
-    slug: "claude-code-in-action",
-    title: "Claude Code in Action",
-    issuer: "Anthropic",
-    date: "Aug 2026",
-    image: "/certificates/claude-code-in-action.jpg",
-  },
-  {
-    slug: "nypc-2025-round-2",
-    title: "NYPC 2025 — Round 2 Special Award",
-    issuer: "NEXON",
-    date: "Oct 2025",
-    image: "/certificates/nypc-2025-round2.jpg",
+    slug: "sw-ai-education-essay-2023",
+    title: "SW·AI Education Essay Contest — Grand Prize",
+    issuer: "Ministry of Science and ICT / KOFAC",
+    date: "Oct 2023",
+    image: "/certificates/sw-ai-education-essay-2023.jpg",
   },
   {
     slug: "nypc-2025-round-1",
@@ -312,11 +304,25 @@ export const certificates: Certificate[] = [
     image: "/certificates/nypc-2025-round1.jpg",
   },
   {
-    slug: "sw-ai-education-essay-2023",
-    title: "SW·AI Education Essay Contest — Grand Prize",
-    issuer: "Ministry of Science and ICT / KOFAC",
-    date: "Oct 2023",
-    image: "/certificates/sw-ai-education-essay-2023.jpg",
+    slug: "nypc-2025-round-2",
+    title: "NYPC 2025 — Round 2 Special Award",
+    issuer: "NEXON",
+    date: "Oct 2025",
+    image: "/certificates/nypc-2025-round2.jpg",
+  },
+  {
+    slug: "claude-101",
+    title: "Claude 101",
+    issuer: "Anthropic",
+    date: "Aug 2026",
+    image: "/certificates/claude-101.jpg",
+  },
+  {
+    slug: "claude-code-in-action",
+    title: "Claude Code in Action",
+    issuer: "Anthropic",
+    date: "Aug 2026",
+    image: "/certificates/claude-code-in-action.jpg",
   },
 ];
 
