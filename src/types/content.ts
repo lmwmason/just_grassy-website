@@ -37,6 +37,8 @@ export interface Project {
   image?: string;
   /** Path under /public. A square brand logo, rendered contained (not cropped) on a neutral panel. Takes priority over `image`. */
   logo?: string;
+  /** Set true for dark-colored logos on a transparent background, so they stay visible in dark mode. */
+  logoInvertDark?: boolean;
   icon: LucideIcon;
 }
 
@@ -46,6 +48,9 @@ export interface TimelineEntry {
   icon: LucideIcon;
   /** Optional press coverage / award link shown under the description. */
   link?: string;
+  /** Optional slug of a related project card, linked as "See where this led". */
+  relatedSlug?: string;
+  relatedLabel?: string;
 }
 
 export interface TechItem {

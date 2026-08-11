@@ -118,18 +118,6 @@ export const coreProjects: Project[] = [
     icon: Feather,
   },
   {
-    slug: "delibot",
-    title: "Delibot",
-    summary:
-      "An indoor last-mile delivery robot built on STM32 (mixed LL/HAL) and Raspberry Pi, using BNO080 IMU and encoder-based localization, with elevator integration for multi-floor delivery.",
-    role: "Team Project — STM32 Firmware",
-    tags: ["STM32", "Raspberry Pi", "BNO080 IMU", "Robotics"],
-    status: "in-progress",
-    links: { github: "https://github.com/delibot-lab" },
-    image: "/DeliBot-Lab.png",
-    icon: Bot,
-  },
-  {
     slug: "pixhawk-docking-station",
     title: "Pixhawk Auto Docking Station",
     summary:
@@ -162,6 +150,7 @@ export const coreProjects: Project[] = [
       demo: "https://youtu.be/mxRx_EhtYyg",
     },
     logo: "/logos/cutist-logo.png",
+    logoInvertDark: true,
     icon: Timer,
   },
   {
@@ -184,16 +173,6 @@ export const coreProjects: Project[] = [
     status: "completed",
     icon: Zap,
   },
-  {
-    slug: "ftc-decode",
-    title: "FTC Decode",
-    summary:
-      "Competing in the FIRST Tech Challenge (FTC) Decode season, building and programming a competition robot.",
-    role: "Team Project",
-    tags: ["FTC", "Robotics", "Competition"],
-    status: "in-progress",
-    icon: Gamepad2,
-  },
 ];
 
 export const ventures: Project[] = [
@@ -204,7 +183,7 @@ export const ventures: Project[] = [
       "An IoT device that automatically removes a fire extinguisher's safety pin in an emergency, cutting critical response time during a fire.",
     role: "Founder",
     tags: ["IoT", "Fire Safety", "Startup"],
-    status: "in-progress",
+    status: "completed",
     statusNote:
       "Originally built with a teammate for a middle school startup competition, where it won the Ministry of SMEs and Startups Minister's Award (grand prize) and a mock funding round reached ₩270M in simulated pledges. Now being developed solo into an actual startup product.",
     links: { press: "https://www.inews365.com/news/article.html?no=789148" },
@@ -233,10 +212,10 @@ export const writing: Project[] = [
     slug: "stm32-ll-driver-series",
     title: "STM32 LL Driver Article Series",
     summary:
-      "An ongoing technical article series on writing low-level (LL) drivers for STM32 microcontrollers, from register-level fundamentals to practical peripheral drivers.",
+      "A technical article series on writing low-level (LL) drivers for STM32 microcontrollers, from register-level fundamentals to practical peripheral drivers.",
     role: "Author",
     tags: ["STM32", "Technical Writing", "LL Drivers"],
-    status: "ongoing",
+    status: "completed",
     icon: BookOpen,
   },
   {
@@ -246,13 +225,36 @@ export const writing: Project[] = [
       "A student-run technical journal that I built and operate, publishing engineering and science writing by students.",
     role: "Founder & Operator",
     tags: ["Technical Journal", "Community", "Publishing"],
-    status: "ongoing",
+    status: "completed",
     links: { demo: "https://iesbj.vercel.app/" },
     icon: Newspaper,
   },
 ];
 
-export const platformProjects: Project[] = [
+/** Every project here is a team collaboration, grouped together for that reason. */
+export const teamProjects: Project[] = [
+  {
+    slug: "delibot",
+    title: "Delibot",
+    summary:
+      "An indoor last-mile delivery robot built on STM32 (mixed LL/HAL) and Raspberry Pi, using BNO080 IMU and encoder-based localization, with elevator integration for multi-floor delivery.",
+    role: "Team Project — STM32 Firmware",
+    tags: ["STM32", "Raspberry Pi", "BNO080 IMU", "Robotics"],
+    status: "in-progress",
+    links: { github: "https://github.com/delibot-lab" },
+    image: "/DeliBot-Lab.png",
+    icon: Bot,
+  },
+  {
+    slug: "ftc-decode",
+    title: "FTC Decode",
+    summary:
+      "Competing in the FIRST Tech Challenge (FTC) Decode season, building and programming a competition robot.",
+    role: "Team Project",
+    tags: ["FTC", "Robotics", "Competition"],
+    status: "in-progress",
+    icon: Gamepad2,
+  },
   {
     slug: "cbgpu",
     title: "cbgpu",
@@ -260,18 +262,37 @@ export const platformProjects: Project[] = [
       "An all-in-one school life platform — GPU rental and server deployment alongside class timetables, self-study room applications, meal menus, discussion boards, study groups, and voting, all in one place.",
     role: "Team Project",
     tags: ["Platform Engineering", "GPU Infrastructure", "School Life"],
-    status: "in-progress",
+    status: "completed",
     links: { demo: "https://cbgpu.vercel.app/" },
     logo: "/logos/cbgpu.png",
     icon: Server,
   },
 ];
 
+/** All linkable project cards, used to cross-reference by shared tag or slug. */
+export const allProjects: Project[] = [...coreProjects, ...ventures, ...writing, ...teamProjects];
+
+/**
+ * Finds a project sharing an exact (case-insensitive) tag — used to link
+ * tech-stack items and other project cards' own tags to each other.
+ * Excludes `excludeSlug` so a project never links to itself.
+ */
+export function findProjectByTag(tag: string, excludeSlug?: string): Project | undefined {
+  const lower = tag.toLowerCase();
+  return allProjects.find((p) => p.slug !== excludeSlug && p.tags.some((t) => t.toLowerCase() === lower));
+}
+
+export function findProjectBySlug(slug: string): Project | undefined {
+  return allProjects.find((p) => p.slug === slug);
+}
+
 export const middleSchoolTimeline: TimelineEntry[] = [
   {
     title: "Object-Picking Robot",
     description:
       "Built a robot that extends a leg-like arm into tight, hard-to-reach spaces to pull out objects stuck deep inside — an early hands-on introduction to mechanical actuation.",
+    relatedSlug: "ftc-decode",
+    relatedLabel: "See where this led: FTC Decode",
     icon: Blocks,
   },
   {
@@ -279,6 +300,8 @@ export const middleSchoolTimeline: TimelineEntry[] = [
     description:
       "Learned IMU fundamentals and applied drone gimbal stabilization principles to a numerically-integrated seismic response model for earthquake-resistant building design. Won a Merit Award in the Physics category at the 69th Chungbuk Science Exhibition.",
     link: "https://www.inews365.com/news/article.html?no=777778",
+    relatedSlug: "delibot",
+    relatedLabel: "See where this led: Delibot",
     icon: Building2,
   },
 ];

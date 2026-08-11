@@ -30,24 +30,41 @@ import {
   coreProjects,
   ventures,
   writing,
-  platformProjects,
+  teamProjects,
   middleSchoolTimeline,
   techStack,
   certificates,
+  findProjectByTag,
+  findProjectBySlug,
 } from "@/data/portfolio";
 
+/** Manual links for tech-stack items with no exact tag match on a project. */
+const techLinkOverrides: Record<string, string> = {
+  C: "#drone-crash-monte-carlo",
+  "Claude Code": "#certificates",
+};
+
+const featuredProjects = ["drone-crash-monte-carlo", "delibot", "extreme-fc"]
+  .map((slug) => findProjectBySlug(slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
 const stats = [
-  { label: "Core Projects", val: String(coreProjects.length), icon: <FolderGit2 className="text-primary" /> },
+  {
+    label: "Core Projects",
+    val: String(coreProjects.length),
+    icon: <FolderGit2 className="text-primary" />,
+    href: "#projects",
+  },
   {
     label: "Ventures",
     val: String(ventures.filter((v) => v.slug === "buildit").length),
     icon: <Rocket className="text-primary" />,
+    href: "#ventures",
   },
   {
     label: "Team Collaborations",
-    val: String(
-      [...coreProjects, ...ventures, ...platformProjects].filter((p) => p.role.startsWith("Team")).length
-    ),
+    href: "#team",
+    val: String(teamProjects.length),
     icon: <Users className="text-primary" />,
   },
 ];
@@ -155,6 +172,21 @@ export default function Home() {
             </Magnetic>
           </div>
 
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm">
+            <span className="text-foreground-muted/70 font-semibold uppercase tracking-widest text-[10px] sm:text-xs">
+              Featured
+            </span>
+            {featuredProjects.map((project) => (
+              <a
+                key={project.slug}
+                href={`#${project.slug}`}
+                className="font-bold text-foreground hover:text-primary transition-colors underline decoration-border underline-offset-4 hover:decoration-primary"
+              >
+                {project.title}
+              </a>
+            ))}
+          </div>
+
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 2 }}
@@ -167,11 +199,12 @@ export default function Home() {
         {/* Stats Section */}
         <MotionSection {...revealUp} className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 py-10 sm:py-12 max-w-2xl mx-auto">
           {stats.map((stat, i) => (
-            <MotionDiv
+            <MotionA
               key={i}
+              href={stat.href}
               whileHover={{ y: -4 }}
               transition={springSoft}
-              className="flex flex-col items-center gap-2 p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-elevate"
+              className="flex flex-col items-center gap-2 p-5 sm:p-6 rounded-2xl bg-card border border-border shadow-elevate hover:border-primary/30 transition-colors cursor-pointer"
             >
               <div className="p-2 sm:p-3 rounded-xl bg-primary/5 mb-1">{stat.icon}</div>
               <span className="text-2xl sm:text-3xl font-black tracking-tight">
@@ -180,7 +213,7 @@ export default function Home() {
               <span className="text-[10px] sm:text-xs uppercase tracking-widest text-foreground-muted font-bold text-center">
                 {stat.label}
               </span>
-            </MotionDiv>
+            </MotionA>
           ))}
         </MotionSection>
 
@@ -238,19 +271,19 @@ export default function Home() {
           </div>
         </MotionSection>
 
-        {/* Platform / Team Projects */}
-        <MotionSection id="platform" {...revealUp} className="py-24 sm:py-32 space-y-12">
+        {/* Team Projects */}
+        <MotionSection id="team" {...revealUp} className="py-24 sm:py-32 space-y-12">
           <SectionHeader
-            eyebrow="04 — Platform & Team Projects"
+            eyebrow="04 — Team Projects"
             title={
               <>
                 Building <span className="text-primary">With Others</span>
               </>
             }
-            description="Infrastructure and tooling built collaboratively for the school community."
+            description="Every project I've built as part of a team, from a delivery robot to school-wide platform tooling."
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-            {platformProjects.map((project) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {teamProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
@@ -295,15 +328,28 @@ export default function Home() {
                 </div>
                 <h3 className="font-black text-lg sm:text-xl tracking-tight">{category.title}</h3>
                 <div className="flex flex-wrap gap-2">
-                  {category.items.map((item) => (
-                    <span
-                      key={item.name}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/5 text-primary text-[8px] sm:text-[10px] font-bold uppercase tracking-widest"
-                    >
-                      <item.icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                      {item.name}
-                    </span>
-                  ))}
+                  {category.items.map((item) => {
+                    const related = findProjectByTag(item.name);
+                    const href = techLinkOverrides[item.name] ?? (related ? `#${related.slug}` : undefined);
+                    const pillClass =
+                      "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/5 text-primary text-[8px] sm:text-[10px] font-bold uppercase tracking-widest";
+                    return href ? (
+                      <a
+                        key={item.name}
+                        href={href}
+                        title={related ? `Related: ${related.title}` : undefined}
+                        className={`${pillClass} hover:bg-primary/15 transition-colors`}
+                      >
+                        <item.icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                        {item.name}
+                      </a>
+                    ) : (
+                      <span key={item.name} className={pillClass}>
+                        <item.icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                        {item.name}
+                      </span>
+                    );
+                  })}
                 </div>
               </MotionDiv>
             ))}
@@ -383,7 +429,27 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="pt-16 sm:pt-20 flex flex-col items-center gap-4">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-4 pt-10 border-t border-border max-w-lg mx-auto">
+            {[
+              { name: "Projects", href: "#projects" },
+              { name: "Ventures", href: "#ventures" },
+              { name: "Writing", href: "#writing" },
+              { name: "Team", href: "#team" },
+              { name: "Journey", href: "#journey" },
+              { name: "Stack", href: "#stack" },
+              { name: "Certificates", href: "#certificates" },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-[10px] sm:text-xs font-semibold text-foreground-muted/70 hover:text-primary transition-colors uppercase tracking-widest"
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+
+          <div className="pt-10 sm:pt-12 flex flex-col items-center gap-4">
             <p className="text-[8px] sm:text-[10px] text-foreground-muted/70 px-4">
               © {new Date().getFullYear()} just_grassy.
             </p>

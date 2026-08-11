@@ -1,4 +1,4 @@
-import { Newspaper } from "lucide-react";
+import { Newspaper, ArrowRight } from "lucide-react";
 import { MotionDiv } from "@/components/motion";
 import { springReveal } from "@/lib/motion-presets";
 import type { TimelineEntry } from "@/types/content";
@@ -24,16 +24,26 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
             <div className="pt-2 sm:pt-3">
               <h3 className="font-black text-base sm:text-lg tracking-tight">{entry.title}</h3>
               <p className="text-foreground-muted text-sm sm:text-base leading-relaxed mt-1">{entry.description}</p>
-              {entry.link && (
-                <a
-                  href={entry.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-primary hover:underline"
-                >
-                  <Newspaper className="w-3.5 h-3.5" /> Press coverage
-                </a>
-              )}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2">
+                {entry.link && (
+                  <a
+                    href={entry.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+                  >
+                    <Newspaper className="w-3.5 h-3.5" /> Press coverage
+                  </a>
+                )}
+                {entry.relatedSlug && (
+                  <a
+                    href={`#${entry.relatedSlug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+                  >
+                    {entry.relatedLabel ?? "See where this led"} <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
           </MotionDiv>
         );

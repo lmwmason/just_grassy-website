@@ -7,7 +7,7 @@ const sections = [
   { id: "projects", label: "Projects" },
   { id: "ventures", label: "Ventures" },
   { id: "writing", label: "Writing" },
-  { id: "platform", label: "Platform" },
+  { id: "team", label: "Team" },
   { id: "journey", label: "Journey" },
   { id: "stack", label: "Stack" },
   { id: "certificates", label: "Certificates" },

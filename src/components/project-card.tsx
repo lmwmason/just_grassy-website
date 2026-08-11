@@ -3,6 +3,7 @@ import { ExternalLink, Github, FileText, Newspaper } from "lucide-react";
 import { MotionDiv } from "@/components/motion";
 import { StatusBadge } from "@/components/status-badge";
 import { springSoft } from "@/lib/motion-presets";
+import { findProjectByTag } from "@/data/portfolio";
 import type { Project } from "@/types/content";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -12,9 +13,10 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <MotionDiv
+      id={project.slug}
       whileHover={{ y: -6 }}
       transition={springSoft}
-      className="group flex flex-col h-full rounded-2xl border border-border bg-card overflow-hidden shadow-elevate transition-shadow duration-300 hover:shadow-elevate-hover"
+      className="group scroll-mt-28 flex flex-col h-full rounded-2xl border border-border bg-card overflow-hidden shadow-elevate transition-shadow duration-300 hover:shadow-elevate-hover"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-primary/5 border-b border-border shrink-0">
         {project.logo ? (
@@ -25,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 alt={`${project.title} logo`}
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-contain"
+                className={`object-contain ${project.logoInvertDark ? "dark:invert" : ""}`}
               />
             </div>
           </div>
@@ -59,14 +61,25 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
 
         <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-2.5 py-1 rounded-full bg-primary/5 text-primary/80 text-[10px] font-bold uppercase tracking-wide"
-            >
-              {tag}
-            </span>
-          ))}
+          {project.tags.map((tag) => {
+            const related = findProjectByTag(tag, project.slug);
+            const className =
+              "px-2.5 py-1 rounded-full bg-primary/5 text-primary/80 text-[10px] font-bold uppercase tracking-wide";
+            return related ? (
+              <a
+                key={tag}
+                href={`#${related.slug}`}
+                title={`Related: ${related.title}`}
+                className={`${className} hover:bg-primary/15 hover:text-primary transition-colors`}
+              >
+                {tag}
+              </a>
+            ) : (
+              <span key={tag} className={className}>
+                {tag}
+              </span>
+            );
+          })}
         </div>
 
         <div className="flex items-end justify-between gap-3 pt-3 mt-1 border-t border-border text-xs text-foreground-muted font-medium">
