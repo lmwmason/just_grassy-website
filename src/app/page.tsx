@@ -24,6 +24,7 @@ import {
   Rocket,
   Users,
   Github,
+  ExternalLink,
   MoveHorizontal,
 } from "lucide-react";
 import {
@@ -157,16 +158,24 @@ export default function Home() {
               <Cpu className="w-4 h-4 sm:w-5 sm:h-5" /> Embedded Systems Engineer
             </Magnetic>
             <Magnetic
+              href="https://orcid.org/0009-0007-9707-6384"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-primary text-white text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
+            >
+              <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" /> ORCID Profile
+            </Magnetic>
+            <Magnetic
               href="https://github.com/lmwmason"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-foreground text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
+              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-foreground-muted text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
             >
               <Github className="w-4 h-4 sm:w-5 sm:h-5" /> GitHub
             </Magnetic>
             <Magnetic
               href="mailto:lmw.hpc@gmail.com"
-              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-primary text-white text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
+              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-foreground text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
             >
               <Mail className="w-4 h-4 sm:w-5 sm:h-5" /> lmw.hpc@gmail.com
             </Magnetic>
@@ -411,6 +420,7 @@ export default function Home() {
 
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6 px-4 pt-4">
             {[
+              { name: "ORCID", href: "https://orcid.org/0009-0007-9707-6384" },
               { name: "Medium", href: "https://medium.com/@just_grassy" },
               { name: "YouTube", href: "https://www.youtube.com/@grassy-person" },
               { name: "Discord", href: "https://discord.gg/p9UcFdbx" },
