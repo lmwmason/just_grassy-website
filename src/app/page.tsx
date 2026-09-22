@@ -36,7 +36,6 @@ import {
   techStack,
   certificates,
   findProjectByTag,
-  findProjectBySlug,
 } from "@/data/portfolio";
 
 /** Manual links for tech-stack items with no exact tag match on a project. */
@@ -45,9 +44,11 @@ const techLinkOverrides: Record<string, string> = {
   "Claude Code": "#certificates",
 };
 
-const featuredProjects = ["drone-crash-monte-carlo", "delibot", "extreme-fc"]
-  .map((slug) => findProjectBySlug(slug))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const featuredProjects = [
+  { slug: "drone-ground-effect", label: "GES: Ground Effect Stabilizer" },
+  { slug: "drone-crash-monte-carlo", label: "Drone Crash Impact Analysis" },
+  { slug: "delibot", label: "Delibot" },
+];
 
 const stats = [
   {
@@ -191,7 +192,7 @@ export default function Home() {
                 href={`#${project.slug}`}
                 className="font-bold text-foreground hover:text-primary transition-colors underline decoration-border underline-offset-4 hover:decoration-primary"
               >
-                {project.title}
+                {project.label}
               </a>
             ))}
           </div>

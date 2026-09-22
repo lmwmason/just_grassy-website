@@ -9,7 +9,7 @@ import type { Project } from "@/types/content";
 export function ProjectCard({ project }: { project: Project }) {
   const Icon = project.icon;
   const hasLinks =
-    project.links?.github || project.links?.paper || project.links?.demo || project.links?.press;
+    project.links?.github || project.links?.paper || project.links?.preprint || project.links?.demo || project.links?.press;
 
   return (
     <MotionDiv
@@ -82,55 +82,36 @@ export function ProjectCard({ project }: { project: Project }) {
           })}
         </div>
 
-        <div className="flex items-end justify-between gap-3 pt-3 mt-1 border-t border-border text-xs text-foreground-muted font-medium">
-          <div className="flex flex-col gap-0.5 min-w-0">
-            <span className="truncate">{project.role}</span>
+        <div className="pt-4 mt-1 border-t border-border text-xs text-foreground-muted font-medium">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span>{project.role}</span>
             {project.period && <span className="text-foreground-muted/70">{project.period}</span>}
           </div>
           {hasLinks && (
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex flex-wrap gap-2 mt-4">
               {project.links?.github && (
-                <a
-                  href={project.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors"
-                  aria-label="GitHub repository"
-                >
-                  <Github className="w-4 h-4" />
+                <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary font-bold hover:bg-primary/15 transition-colors">
+                  <Github className="w-4 h-4" /> GitHub ↗
                 </a>
               )}
               {project.links?.paper && (
-                <a
-                  href={project.links.paper}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors"
-                  aria-label="Paper"
-                >
-                  <FileText className="w-4 h-4" />
+                <a href={project.links.paper} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary font-bold hover:bg-primary/15 transition-colors">
+                  <FileText className="w-4 h-4" /> {project.slug === "drone-ground-effect" ? "engrXiv" : "Read Paper"} ↗
+                </a>
+              )}
+              {project.links?.preprint && (
+                <a href={project.links.preprint} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary font-bold hover:bg-primary/15 transition-colors">
+                  <FileText className="w-4 h-4" /> Research Square ↗
                 </a>
               )}
               {project.links?.demo && (
-                <a
-                  href={project.links.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors"
-                  aria-label="Demo"
-                >
-                  <ExternalLink className="w-4 h-4" />
+                <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary font-bold hover:bg-primary/15 transition-colors">
+                  <ExternalLink className="w-4 h-4" /> View Demo ↗
                 </a>
               )}
               {project.links?.press && (
-                <a
-                  href={project.links.press}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors"
-                  aria-label="Press coverage"
-                >
-                  <Newspaper className="w-4 h-4" />
+                <a href={project.links.press} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary font-bold hover:bg-primary/15 transition-colors">
+                  <Newspaper className="w-4 h-4" /> Press ↗
                 </a>
               )}
             </div>

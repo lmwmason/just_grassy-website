@@ -9,12 +9,12 @@ const inter = Inter({ subsets: ["latin"] });
 const siteUrl = "https://just-grassy.vercel.app";
 
 const description =
-  "Portfolio of just_grassy, a student at Chungbuk Science High School working on embedded systems and flight technology — including a drone crash-analysis paper under review at IEEE RA-L, flight controller research, and robotics built from the ground up.";
+  "Portfolio of just_grassy, a student at Chungbuk Science High School researching ground-effect stabilization, drone crash impact analysis, embedded flight systems, and robotics.";
 
 export const metadata: Metadata = {
   title: "just_grassy | Embedded Systems & Flight Tech",
   description,
-  keywords: ["embedded systems", "flight controller", "drone", "autonomous robotics", "STM32", "IEEE RA-L", "Chungbuk Science High School", "just_grassy", "portfolio"],
+  keywords: ["ground effect stabilizer", "GES", "drone crash impact analysis", "embedded systems", "flight controller", "autonomous robotics", "STM32", "Chungbuk Science High School", "just_grassy", "portfolio"],
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",

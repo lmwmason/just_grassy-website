@@ -17,6 +17,7 @@ export type ProjectStatus =
 export interface ProjectLinks {
   github?: string;
   paper?: string;
+  preprint?: string;
   demo?: string;
   press?: string;
 }

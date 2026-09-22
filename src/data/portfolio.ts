@@ -74,8 +74,22 @@ import type { Project, TimelineEntry, TechCategory, Certificate } from "@/types/
  */
 export const coreProjects: Project[] = [
   {
+    slug: "drone-ground-effect",
+    title: "GES: Ground Effect Stabilizer — Onboard-Sensor-Based Feedforward Estimation of Ground Effect on Irregular Terrain via Machine Learning versus Analytical Models",
+    summary:
+      "Onboard-sensor-based feedforward estimation of ground effect over irregular terrain, comparing machine learning and analytical models for multirotor flight.",
+    role: "Individual Research",
+    tags: ["Ground Effect", "Flight Dynamics", "Machine Learning", "Multirotor"],
+    status: "research",
+    links: {
+      paper: "https://doi.org/10.31224/8263",
+      preprint: "https://dx.doi.org/10.21203/rs.3.rs-10822671/v1",
+    },
+    icon: Wind,
+  },
+  {
     slug: "drone-crash-monte-carlo",
-    title: "Probabilistic Analysis of Drone Crash Impact Points",
+    title: "Rigid-Body Simulation-Based Probabilistic Analysis of Drone Crash Impact Points and Its Embedded System Application",
     summary:
       "Rigid-body simulation-based probabilistic analysis of drone crash impact points, implemented as a Monte Carlo simulator in C99, with an embedded systems application layer.",
     role: "Individual Research",
@@ -95,16 +109,6 @@ export const coreProjects: Project[] = [
     tags: ["Flight Controller", "STM32", "Embedded Systems"],
     status: "in-progress",
     icon: Rocket,
-  },
-  {
-    slug: "drone-ground-effect",
-    title: "Drone Ground Effect Research",
-    summary:
-      "Research into aerodynamic ground effect behavior in multirotor drones and its implications for low-altitude flight control.",
-    role: "Individual Research",
-    tags: ["Aerodynamics", "Flight Dynamics", "Multirotor"],
-    status: "research",
-    icon: Wind,
   },
   {
     slug: "samara-autorotation",
