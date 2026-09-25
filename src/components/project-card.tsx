@@ -116,6 +116,21 @@ export function ProjectCard({ project }: { project: Project }) {
               )}
             </div>
           )}
+          {project.slug === "buildit" && (
+            <a
+              href="https://peerpush.com/p/buildit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block max-w-full opacity-90 transition-opacity hover:opacity-100"
+            >
+              <img
+                src="https://peerpush.com/p/buildit/badge.png"
+                alt="BuildIt on PeerPush"
+                width={230}
+                className="h-auto max-w-full"
+              />
+            </a>
+          )}
         </div>
       </div>
     </MotionDiv>
