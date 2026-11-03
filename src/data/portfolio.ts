@@ -95,8 +95,6 @@ export const coreProjects: Project[] = [
     role: "Individual Research",
     tags: ["C99", "Monte Carlo Simulation", "Rigid-Body Dynamics", "Embedded Systems"],
     status: "under-review",
-    statusNote:
-      "Submitted to IEEE Robotics and Automation Letters (RA-L); received an editor reject and is being revised with additional experiments for resubmission.",
     links: { github: "https://github.com/lmwmason/Drone-Drop-Finder" },
     icon: FileText,
   },
@@ -203,7 +201,7 @@ export const ventures: Project[] = [
     status: "in-progress",
     statusNote: "Launched publicly on Product Hunt and X on August 6, 2026.",
     links: {
-      demo: "https://www.builditcode.com/",
+      live: "https://www.builditcode.com/",
       press: "https://www.producthunt.com/products/buildit-2?launch=buildit-2",
     },
     logo: "/logos/buildit-logo.png",
@@ -212,6 +210,18 @@ export const ventures: Project[] = [
 ];
 
 export const writing: Project[] = [
+  {
+    slug: "register-level-mcu-development",
+    title: "레지스터부터 시작하는 MCU 개발",
+    summary:
+      "A Korean-language book on register-level MCU development, covering memory maps and GPIO through clocks and interrupts.",
+    role: "Author — 이무원",
+    tags: ["MCU", "Embedded Systems", "Technical Writing"],
+    status: "completed",
+    links: { book: "https://bookk.co.kr/bookStore/6ae49f317492140f131e6cbd" },
+    bookCover: "/mcu-register-book.jpg",
+    icon: BookOpen,
+  },
   {
     slug: "stm32-ll-driver-series",
     title: "STM32 LL Driver Article Series",
@@ -243,7 +253,7 @@ export const teamProjects: Project[] = [
     summary:
       "An indoor last-mile delivery robot built on STM32 (mixed LL/HAL) and Raspberry Pi, using BNO080 IMU and encoder-based localization, with elevator integration for multi-floor delivery.",
     role: "Team Project — STM32 Firmware",
-    tags: ["STM32", "Raspberry Pi", "BNO080 IMU", "Robotics"],
+    tags: ["STM32", "Raspberry Pi", "BNO080 IMU", "Robotics", "nucode"],
     status: "in-progress",
     links: { github: "https://github.com/delibot-lab" },
     image: "/DeliBot-Lab.png",

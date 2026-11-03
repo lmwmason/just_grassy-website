@@ -167,6 +167,14 @@ export default function Home() {
               <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" /> ORCID Profile
             </Magnetic>
             <Magnetic
+              href="https://scholar.google.com/citations?user=kRgGfhIAAAAJ&hl=ko"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-2xl bg-card border border-border text-foreground-muted text-[10px] sm:text-sm font-bold uppercase tracking-widest shadow-elevate"
+            >
+              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" /> Google Scholar
+            </Magnetic>
+            <Magnetic
               href="https://github.com/lmwmason"
               target="_blank"
               rel="noopener noreferrer"
@@ -272,7 +280,7 @@ export default function Home() {
                 Sharing What I <span className="text-primary">Learn</span>
               </>
             }
-            description="Technical writing and community projects built to make hard-won knowledge easier for others to find."
+            description="Books, technical articles, and community projects built to make hard-won knowledge easier for others to find."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
             {writing.map((project) => (
@@ -422,6 +430,7 @@ export default function Home() {
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6 px-4 pt-4">
             {[
               { name: "ORCID", href: "https://orcid.org/0009-0007-9707-6384" },
+              { name: "Google Scholar", href: "https://scholar.google.com/citations?user=kRgGfhIAAAAJ&hl=ko" },
               { name: "Medium", href: "https://medium.com/@just_grassy" },
               { name: "YouTube", href: "https://www.youtube.com/@grassy-person" },
               { name: "Discord", href: "https://discord.gg/p9UcFdbx" },

@@ -19,6 +19,8 @@ export interface ProjectLinks {
   paper?: string;
   preprint?: string;
   demo?: string;
+  live?: string;
+  book?: string;
   press?: string;
 }
 
@@ -36,6 +38,8 @@ export interface Project {
   links?: ProjectLinks;
   /** Path under /public. Omit to fall back to the icon tile. Full-bleed photo — use `logo` instead for a brand mark. */
   image?: string;
+  /** Portrait book cover, displayed without cropping. */
+  bookCover?: string;
   /** Path under /public. A square brand logo, rendered contained (not cropped) on a neutral panel. Takes priority over `image`. */
   logo?: string;
   /** Set true for dark-colored logos on a transparent background, so they stay visible in dark mode. */

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalLink, Github, FileText, Newspaper } from "lucide-react";
+import { BookOpen, ExternalLink, Github, FileText, Newspaper } from "lucide-react";
 import { MotionDiv } from "@/components/motion";
 import { StatusBadge } from "@/components/status-badge";
 import { springSoft } from "@/lib/motion-presets";
@@ -9,7 +9,7 @@ import type { Project } from "@/types/content";
 export function ProjectCard({ project }: { project: Project }) {
   const Icon = project.icon;
   const hasLinks =
-    project.links?.github || project.links?.paper || project.links?.preprint || project.links?.demo || project.links?.press;
+    project.links?.github || project.links?.paper || project.links?.preprint || project.links?.demo || project.links?.live || project.links?.book || project.links?.press;
 
   return (
     <MotionDiv
@@ -19,7 +19,19 @@ export function ProjectCard({ project }: { project: Project }) {
       className="group scroll-mt-28 flex flex-col h-full rounded-2xl border border-border bg-card overflow-hidden shadow-elevate transition-shadow duration-300 hover:shadow-elevate-hover"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-primary/5 border-b border-border shrink-0">
-        {project.logo ? (
+        {project.bookCover ? (
+          <div className="absolute inset-0 p-4">
+            <div className="relative w-full h-full">
+              <Image
+                src={project.bookCover}
+                alt={`${project.title} — book cover`}
+                fill
+                sizes="(min-width: 640px) 240px, 200px"
+                className="object-contain"
+              />
+            </div>
+          </div>
+        ) : project.logo ? (
           <div className="absolute inset-0 p-8 sm:p-10">
             <div className="relative w-full h-full">
               <Image
@@ -102,6 +114,16 @@ export function ProjectCard({ project }: { project: Project }) {
               {project.links?.preprint && (
                 <a href={project.links.preprint} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary font-bold hover:bg-primary/15 transition-colors">
                   <FileText className="w-4 h-4" /> Research Square ↗
+                </a>
+              )}
+              {project.links?.book && (
+                <a href={project.links.book} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary font-bold hover:bg-primary/15 transition-colors">
+                  <BookOpen className="w-4 h-4" /> View on BOOKK ↗
+                </a>
+              )}
+              {project.links?.live && (
+                <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary font-bold hover:bg-primary/15 transition-colors">
+                  <ExternalLink className="w-4 h-4" /> View Live ↗
                 </a>
               )}
               {project.links?.demo && (
