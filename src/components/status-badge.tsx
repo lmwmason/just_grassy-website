@@ -7,6 +7,7 @@ const STATUS_CONFIG: Record<ProjectStatus, { label: string; dot: string; text: s
   planning: { label: "Concept / Planning", dot: "bg-sky-500", text: "text-sky-700 dark:text-sky-400" },
   "early-stage": { label: "Early Stage", dot: "bg-violet-500", text: "text-violet-700 dark:text-violet-400" },
   "in-development": { label: "In Development", dot: "bg-orange-500", text: "text-orange-700 dark:text-orange-400" },
+  report: { label: "Research report", dot: "bg-primary", text: "text-primary" },
   research: { label: "Research", dot: "bg-teal-500", text: "text-teal-700 dark:text-teal-400" },
   ongoing: { label: "Ongoing", dot: "bg-primary", text: "text-primary" },
 };

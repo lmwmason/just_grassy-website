@@ -1,0 +1,632 @@
+body:has(.reference-portfolio) > .site-header,
+body:has(.reference-portfolio) > .site-footer {
+  display: none;
+}
+html:has(.reference-portfolio) {
+  scroll-padding-top: 0;
+  scroll-behavior: auto;
+}
+body:has(.reference-portfolio) {
+  background: #0b080c;
+}
+.reference-portfolio {
+  --accentColor: #ffb6c4;
+  --backgroundColor: #0b080c;
+  --vh: 100svh;
+  --cWidth: calc(100% - 30px);
+  --cMaxWidth: 1920px;
+  font-family: var(--font-geist), var(--font-korean), sans-serif;
+  color: #eae5ec;
+  background: var(--backgroundColor);
+  line-height: 1.5;
+  overflow-x: clip;
+  min-height: 100svh;
+}
+.reference-portfolio * {
+  box-sizing: border-box;
+}
+.reference-portfolio :where(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-wrap: initial;
+}
+.reference-portfolio :where(p) {
+  color: inherit;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+.reference-portfolio a:hover {
+  color: var(--accentColor);
+}
+.reference-portfolio :focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 5px;
+}
+.reference-portfolio svg {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.reference-portfolio .section-container {
+  width: 1300px;
+  max-width: calc(100% - 30px);
+}
+.reference-portfolio .container-main {
+  width: 100%;
+  margin: auto;
+  position: relative;
+}
+.reference-portfolio .title,
+.reference-portfolio .para {
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  word-spacing: 0.15em;
+}
+.reference-portfolio .split-line {
+  overflow: hidden;
+}
+.reference-portfolio .split-h2 {
+  overflow: hidden;
+  display: flex;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+.reference-portfolio .nav-fade {
+  opacity: 1;
+}
+.reference-portfolio .landing-info .landing-h2-info {
+  display: flex;
+}
+.reference-portfolio .contact-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.reference-portfolio .contact-box svg {
+  vertical-align: middle;
+}
+.reference-portfolio .reference-credit {
+  font-size: 10px;
+  opacity: 0.45;
+  max-width: 250px;
+  margin-top: 20px;
+  display: block;
+}
+.reference-portfolio .reference-route-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.reference-portfolio .reference-tech-icon {
+  width: 30px;
+  height: 30px;
+  filter: grayscale(1) contrast(1.2) brightness(1.5);
+  opacity: 0.85;
+  transition: 0.3s;
+}
+.reference-portfolio .techstack-item:hover .reference-tech-icon {
+  filter: none;
+  opacity: 1;
+}
+.reference-portfolio .reference-artifact {
+  width: 100%;
+  aspect-ratio: 1.5;
+  background: #151119;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  border: 1px solid #363039;
+  padding: 25px;
+}
+.reference-portfolio .reference-artifact > span {
+  font-size: 30px;
+  color: #ffb6c4;
+}
+.reference-portfolio .reference-artifact small {
+  font-size: 11px;
+  color: #adacac;
+}
+.reference-portfolio .work-image-in {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.reference-portfolio .work-image img {
+  object-fit: contain;
+}
+.reference-portfolio .reference-paper img {
+  background: white;
+}
+.reference-portfolio .reference-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: #eae5ec;
+  color: #0b080c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s;
+}
+.reference-portfolio .reference-loader.is-complete {
+  opacity: 0;
+  pointer-events: none;
+}
+.reference-portfolio .reference-loader-brand {
+  position: absolute;
+  top: 35px;
+  left: 3%;
+  font-size: 18px;
+  font-weight: 700;
+}
+.reference-portfolio .reference-marquee {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 100px;
+  font-weight: 600;
+  animation: reference-marquee 22s linear infinite;
+}
+.reference-portfolio .reference-loader-pill {
+  position: relative;
+  border-radius: 100px;
+  background: #000;
+  color: #eae5ec;
+  padding: 30px 70px;
+  box-shadow:
+    0 15px 15px #0003,
+    inset 4px 3px 0 #ff7c94;
+  font-size: 25px;
+  display: flex;
+  gap: 30px;
+}
+.reference-portfolio .reference-loader-pill span {
+  opacity: 0.6;
+}
+@keyframes reference-marquee {
+  from {
+    transform: translateX(20%);
+  }
+  to {
+    transform: translateX(-20%);
+  }
+}
+@media (min-width: 768px) {
+  .reference-portfolio {
+    --cWidth: 94%;
+  }
+}
+@media (max-width: 1600px) {
+  .reference-portfolio .section-container {
+    width: 1200px;
+    max-width: calc(100% - 160px);
+  }
+}
+@media (max-width: 1400px) {
+  .reference-portfolio .section-container {
+    width: 900px;
+  }
+}
+@media (max-width: 900px) {
+  .reference-portfolio .section-container {
+    width: 500px;
+    max-width: var(--cWidth);
+  }
+}
+@media (max-width: 768px) {
+  .reference-portfolio .mobile-photo {
+    max-width: 380px;
+  }
+  .reference-portfolio .landing-info h2 {
+    letter-spacing: 2px;
+  }
+  .reference-portfolio .work-link {
+    opacity: 1;
+  }
+  .reference-portfolio .reference-tech-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .reference-portfolio .landing-section,
+  .reference-portfolio .landing-container {
+    min-height: 100svh;
+  }
+  .reference-portfolio .resume-button {
+    font-size: 15px;
+  }
+  .reference-portfolio .reference-loader {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-portfolio *,
+  .reference-portfolio *::before,
+  .reference-portfolio *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reference-portfolio .cursor-main,
+  .reference-portfolio .landing-circle1,
+  .reference-portfolio .landing-circle2,
+  .reference-portfolio .techstack-video {
+    display: none;
+  }
+  .reference-portfolio .work-section {
+    height: auto;
+  }
+  .reference-portfolio .work-flex {
+    flex-wrap: wrap;
+    height: auto;
+    transform: none !important;
+  }
+  .reference-portfolio .work-box {
+    width: 50%;
+  }
+  .reference-portfolio .what-content-in {
+    opacity: 1;
+  }
+  .reference-portfolio .career-timeline {
+    max-height: 100%;
+  }
+}
+
+.route-enter:has(> .reference-portfolio) {
+  animation: none;
+  transform: none;
+}
+body:has(.reference-portfolio) {
+  overflow-x: hidden;
+}
+.reference-portfolio .split-char,
+.reference-portfolio .split-word {
+  display: inline-block;
+}
+.reference-portfolio .landing-intro h1 {
+  white-space: pre-line;
+}
+
+.reference-portfolio .split-char {
+  white-space: pre;
+}
+.reference-portfolio .landing-intro h2 {
+  white-space: nowrap;
+}
+
+/* Keep the reference composition readable with this author's longer role names. */
+@media (min-width: 1025px) {
+  .reference-portfolio .landing-intro {
+    left: 7%;
+    right: auto;
+    width: 23%;
+    z-index: 15;
+  }
+  .reference-portfolio .landing-info {
+    left: auto;
+    right: 2%;
+    width: 28%;
+    z-index: 15;
+  }
+  .reference-portfolio .landing-info h2 {
+    white-space: normal;
+    display: block;
+    margin: 8px 0 0;
+    font-size: clamp(24px, 3vw, 65px);
+    line-height: 1.08;
+  }
+  .reference-portfolio h2.landing-info-h2 {
+    font-size: clamp(25px, 3.3vw, 75px);
+    width: 100%;
+    margin: 0;
+  }
+  .reference-portfolio .landing-h2-info {
+    white-space: normal;
+    display: block !important;
+  }
+  .reference-portfolio .landing-info-h2:after {
+    display: none;
+  }
+  .reference-portfolio .what-box:first-child {
+    justify-content: flex-start;
+    padding-left: 3vw;
+    z-index: 12;
+  }
+  .reference-portfolio .what-box h2 {
+    font-size: clamp(48px, 5vw, 96px);
+    line-height: 1;
+    margin: 0;
+    width: 270px;
+  }
+  .reference-portfolio .what-box-in {
+    height: auto;
+    min-height: 560px;
+  }
+  .reference-portfolio .what-content {
+    height: auto;
+    min-height: 0 !important;
+    padding: 22px 30px !important;
+  }
+  .reference-portfolio .what-content-in {
+    overflow: visible;
+    height: auto;
+  }
+  .reference-portfolio .what-content h3 {
+    font-size: clamp(23px, 2vw, 35px);
+    line-height: 1.15;
+  }
+  .reference-portfolio .what-content h4 {
+    opacity: 0.65;
+  }
+  .reference-portfolio .what-content p {
+    font-weight: 400;
+  }
+  .reference-portfolio .what-content-flex {
+    padding-right: 15px;
+  }
+}
+.reference-portfolio .work-image img,
+.reference-portfolio .myworks-card-image img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transform: none !important;
+  filter: drop-shadow(0 12px 14px #0008);
+}
+.reference-portfolio .myworks-card-image {
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow: visible;
+}
+.reference-portfolio .work-image-in {
+  max-height: 350px;
+}
+.reference-portfolio .work-image-in img {
+  max-height: 350px;
+}
+.reference-portfolio .social-icons {
+  gap: 8px;
+}
+
+.reference-portfolio .social-icons:hover {
+  color: #eae5ec;
+}
+.reference-portfolio .social-icons a:hover,
+.reference-portfolio .social-icons a:focus-visible {
+  color: #ffd6df;
+  filter: drop-shadow(0 0 5px #ff8ca1a0);
+}
+.reference-portfolio .reference-project-figure {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  min-width: 0;
+}
+.reference-portfolio .reference-project-figure img {
+  max-width: 100%;
+  max-height: 210px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 10px 22px #0007;
+}
+.reference-portfolio .reference-project-figure figcaption {
+  font-size: 9px;
+  line-height: 1.4;
+  color: #a9a1b3;
+  text-align: center;
+}
+.reference-portfolio .contact-portrait {
+  display: block;
+  width: 140px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 25px;
+  box-shadow: 0 12px 25px #0008;
+}
+.reference-portfolio .myworks-card-image .reference-project-figure {
+  height: 100%;
+}
+.reference-portfolio .myworks-card-image .reference-project-figure img {
+  max-height: 190px;
+}
+@media (max-width: 700px) {
+  .reference-portfolio .what-box:last-child {
+    height: auto;
+  }
+  .reference-portfolio .what-box-in {
+    height: auto;
+    min-height: 0;
+  }
+  .reference-portfolio .what-content {
+    min-height: 0 !important;
+    height: auto;
+    padding: 25px !important;
+  }
+  .reference-portfolio .what-content-in {
+    overflow: visible;
+  }
+  .reference-portfolio .what-content h5,
+  .reference-portfolio .what-content-flex {
+    opacity: 1;
+  }
+  .reference-portfolio .what-content h4 {
+    opacity: 0.7;
+  }
+  .reference-portfolio .what-content p {
+    font-weight: 400;
+  }
+  .reference-portfolio .what-box h2 {
+    margin: 40px 0;
+  }
+  .reference-portfolio .contact-portrait {
+    width: 150px;
+  }
+}
+
+.reference-portfolio .contact-identity {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+.reference-portfolio .contact-identity img {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px #0008;
+}
+.reference-portfolio .contact-identity h3 {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .reference-portfolio .contact-identity {
+    gap: 15px;
+  }
+  .reference-portfolio .contact-identity img {
+    width: 58px;
+    height: 58px;
+  }
+  .reference-portfolio .contact-identity h3 {
+    font-size: 30px;
+  }
+}
+
+.reference-portfolio .what-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  padding: 0;
+}
+.reference-portfolio .what-toggle .what-arrow {
+  position: relative;
+  bottom: auto;
+  right: auto;
+  flex-shrink: 0;
+}
+.reference-portfolio .what-box-in {
+  min-height: 0 !important;
+}
+.reference-portfolio .what-details[hidden] {
+  display: none;
+}
+.reference-portfolio .what-content {
+  transition: padding 0.3s;
+}
+.reference-portfolio .what-content h4 {
+  margin-top: 8px;
+}
+
+.reference-portfolio .social-icons a {
+  transition:
+    color 0.22s ease,
+    filter 0.22s ease,
+    transform 0.3s ease;
+}
+.reference-portfolio .what-toggle {
+  transition: color 0.22s ease;
+}
+.reference-portfolio .what-toggle:hover,
+.reference-portfolio .what-toggle:focus-visible {
+  color: #ffd6df;
+}
+.reference-portfolio .what-toggle .what-arrow:before {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reference-portfolio .split-word {white-space:nowrap;}
+.reference-portfolio .about-section {overflow:clip;}
+
+.reference-portfolio .navbar-title {display:flex;align-items:center;gap:12px;text-decoration:none;}
+.brand-handle {font:500 16px/1.2 var(--font-geist),sans-serif;letter-spacing:-.03em;color:#eae5ec;}
+.brand-handle > span {color:#ffb6c4;}
+.reference-portfolio .personal-signature {font-size:13px;line-height:1.65;font-weight:400;letter-spacing:.025em;margin:22px 0 0;color:#bfb6c7;}
+.reference-portfolio .techstack-video {filter:hue-rotate(90deg);}
+@media(max-width:760px){.reference-portfolio .header .brand-handle{display:none;}.reference-portfolio .personal-signature{font-size:12px;margin-top:14px;}}
+
+.reference-portfolio h2.landing-info-h2 {color:var(--accentColor);}
+
+.reference-portfolio .about-paragraphs {display:flex;flex-direction:column;gap:24px;}
+.reference-portfolio .about-me .para {font-size:clamp(19px,1.65vw,29px);line-height:1.55;margin:0;}
+@media(max-width:760px){.reference-portfolio .about-paragraphs{gap:20px;}.reference-portfolio .about-me .para{font-size:18px;line-height:1.7;}}
+
+.reference-portfolio .about-me .para {text-align:left;word-spacing:normal;font-weight:400;}
+
+.reference-portfolio .about-me .current-roles {font-size:14px;font-weight:400;line-height:1.6;letter-spacing:.02em;color:var(--accentColor);margin:12px 0 24px;}
+@media(max-width:760px){.reference-portfolio .about-me .current-roles{font-size:13px;margin-bottom:22px;}}
+
+.reference-portfolio .about-me .split-word {margin-right:0;}
+
+/* Typography: engineered display forms, quiet prose, precise technical labels. */
+.reference-portfolio {
+  font-family: var(--font-inter), var(--font-korean), sans-serif;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+.reference-portfolio :is(.landing-intro h1, .landing-info h2, .what-box h2,
+  .what-content h3, .career-section h2, .career-info h3, .career-info h4,
+  .work-container > h2, .work-title h4, .techstack-content > h2, .contact-identity h3,
+  .myworks-header h1, .myworks-card-info h2) {
+  font-family: var(--font-display), var(--font-korean), sans-serif;
+  letter-spacing: -.035em;
+  word-spacing: normal;
+  font-weight: 500;
+}
+.reference-portfolio .landing-intro h1 {line-height: .98; letter-spacing: -.045em;}
+.reference-portfolio .landing-info h2 {letter-spacing: -.035em; font-weight: 600;}
+.reference-portfolio .landing-intro h2,
+.reference-portfolio .landing-info h3 {font-family:var(--font-geist),var(--font-korean),sans-serif;letter-spacing:-.02em;font-weight:400;}
+.reference-portfolio .title {word-spacing:normal;}
+.reference-portfolio .career-section h2 > span {font-family:inherit;font-weight:400;}
+.reference-portfolio .career-info-box p {font-weight:400;line-height:1.75;letter-spacing:-.01em;}
+.reference-portfolio .about-me .para {letter-spacing:-.02em;line-height:1.65;}
+.reference-portfolio .what-content p {line-height:1.75;letter-spacing:-.01em;}
+.reference-portfolio .myworks-card-info h2 {line-height:1.25;}
+.reference-portfolio :is(.myworks-card-number, .myworks-card-tech, .work-number) {
+  font-family:var(--font-mono),var(--font-korean),monospace;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0;
+}
+.reference-portfolio .contact-identity h3 {line-height:1.05;}
+@media(max-width:760px) {
+  .reference-portfolio .landing-info h2 {letter-spacing:-.025em;}
+  .reference-portfolio .about-me .para {letter-spacing:-.015em;line-height:1.75;}
+}
+
+@media(max-width:1024px) {
+  .reference-portfolio .landing-info {width:100%;text-align:center;}
+  .reference-portfolio .landing-info h2,
+  .reference-portfolio h2.landing-info-h2 {
+    width:100%;margin:0;display:block;white-space:normal;
+    font-size:clamp(24px,6.8vw,40px);line-height:1.18;
+    letter-spacing:-.035em;
+  }
+  .reference-portfolio .landing-info h2 + h2 {margin-top:12px;}
+  .reference-portfolio .landing-h2-info {display:block!important;white-space:normal;}
+  .reference-portfolio .landing-info .split-h2 {display:block;white-space:normal;overflow:visible;}
+  .reference-portfolio .landing-intro h2 {color:var(--accentColor);}
+}
+
+.reference-portfolio .contact-box h2 {line-height:1.18;}
+.reference-portfolio .contact-box h5 {margin-top:5px;line-height:1.2;align-items:center;}

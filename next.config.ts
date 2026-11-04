@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [{source: "/engineering/extreme-fc", destination: "/engineering/extreme-environment-drone-firmware", permanent: true}];
+  },
 };
 
 export default nextConfig;

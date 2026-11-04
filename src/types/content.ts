@@ -11,6 +11,7 @@ export type ProjectStatus =
   | "planning"
   | "early-stage"
   | "in-development"
+  | "report"
   | "research"
   | "ongoing";
 

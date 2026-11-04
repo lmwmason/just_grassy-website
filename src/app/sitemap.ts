@@ -1,14 +1,24 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://just-grassy.vercel.app";
-
+import {
+  researchProjects,
+  engineeringProjects,
+  writingProjects,
+  projectPath,
+} from "@/lib/projects";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+    "",
+    "/research",
+    "/engineering",
+    "/writing",
+    "/about",
+    "/myworks",
+    ...[...researchProjects, ...engineeringProjects, ...writingProjects].map(
+      projectPath,
+    ),
+  ].map((path) => ({
+    url: `https://just-grassy.vercel.app${path}`,
+    changeFrequency: "monthly",
+    priority: path ? 0.7 : 1,
+  }));
 }

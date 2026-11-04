@@ -1,0 +1,2099 @@
+/* Adapted from the MIT-licensed red1-for-hek/portfolio-website. See THIRD_PARTY_NOTICES. */
+.reference-portfolio .about-section {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  place-items: center;
+  position: relative;
+  opacity: 1;
+  height: auto;
+  width: var(--cWidth);
+  margin: auto;
+}
+.reference-portfolio .about-me {
+  padding: 40px 0 0;
+  width: 100%;
+  max-width: calc(100% - 15px);
+}
+.reference-portfolio .about-me h3 {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-weight: 400;
+  color: var(--accentColor);
+  margin-bottom: 15px;
+}
+.reference-portfolio .about-me p {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: 0.5px;
+  word-spacing: 2px;
+}
+.reference-portfolio .about-me .split-word {
+  display: inline-block;
+  margin-right: 0.3em;
+}
+.reference-portfolio .about-me .split-line {
+  display: block;
+}
+@media only screen and (min-width: 600px) {
+  .reference-portfolio .about-section {
+    justify-content: center;
+  }
+  .reference-portfolio .about-me {
+    width: 500px;
+  }
+  .reference-portfolio .about-me h3 {
+    font-size: 22px;
+    letter-spacing: 6px;
+  }
+  .reference-portfolio .about-me p {
+    font-size: 28px;
+    line-height: 32px;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .reference-portfolio .about-me {
+    width: 500px;
+    max-width: calc(100% - 70px);
+    transform: translateY(0);
+  }
+  .reference-portfolio .about-me h3 {
+    font-size: 25px;
+    letter-spacing: 7px;
+  }
+  .reference-portfolio .about-me p {
+    font-size: 33px;
+    line-height: 36px;
+  }
+  .reference-portfolio .about-section {
+    opacity: 1;
+  }
+}
+@media only screen and (min-width: 1025px) {
+  .reference-portfolio .about-section {
+    width: var(--cWidth);
+    justify-content: right;
+    max-width: 1920px;
+    height: var(--vh);
+    padding: 0;
+    opacity: 1;
+  }
+  .reference-portfolio .about-me {
+    padding: 0;
+    width: 50%;
+  }
+  .reference-portfolio .about-me p {
+    font-size: 1.9vw;
+    line-height: 2.3vw;
+  }
+}
+@media only screen and (min-width: 1950px) {
+  .reference-portfolio .about-me p {
+    font-size: 2.5rem;
+    line-height: 2.7rem;
+  }
+}
+.reference-portfolio .career-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  place-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 1;
+  height: auto;
+  margin: auto auto 250px;
+  padding: 120px 0;
+}
+.reference-portfolio .career-section h2 {
+  font-size: 70px;
+  line-height: 70px;
+  font-weight: 400;
+  text-align: center;
+  background: linear-gradient(0deg, #ff4063, #fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-top: 50px;
+  margin-bottom: 90px;
+}
+.reference-portfolio .career-section h2 > span {
+  font-family: var(--font-display), var(--font-korean), sans-serif;
+  font-weight: 300;
+}
+.reference-portfolio .career-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+.reference-portfolio .career-info-box {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 50px;
+}
+.reference-portfolio .career-info-box p {
+  width: 40%;
+  font-size: 14px;
+  font-weight: 300;
+  margin: 0;
+  line-height: 20px;
+}
+.reference-portfolio .career-info-in {
+  display: flex;
+  width: 40%;
+  justify-content: space-between;
+  gap: 50px;
+}
+.reference-portfolio .career-info h3 {
+  font-size: 48px;
+  margin: 0;
+  font-weight: 500;
+  line-height: 45px;
+}
+.reference-portfolio .career-info h4 {
+  font-size: 33px;
+  line-height: 30px;
+  letter-spacing: 0.8px;
+  font-weight: 500;
+  margin: 0;
+}
+.reference-portfolio .career-info h5 {
+  font-weight: 400;
+  letter-spacing: 0.7px;
+  font-size: 20px;
+  text-transform: capitalize;
+  margin: 10px 0;
+  color: var(--accentColor);
+}
+.reference-portfolio .career-timeline {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translate(-50%);
+  width: 3px;
+  height: 100%;
+  background-image: linear-gradient(
+    to top,
+    #ff4265 20%,
+    var(--accentColor) 50%,
+    transparent 95%
+  );
+  max-height: 0%;
+}
+.reference-portfolio .career-dot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  background-color: #ff4265;
+  width: 10px;
+  height: 10px;
+  border-radius: 50px;
+  box-shadow:
+    0 0 5px 2px #ff9bad,
+    0 0 15px 8px #ff97aa,
+    0 0 110px 20px #ffc0cc;
+  animation: timeline 0.8s linear infinite forwards;
+}
+@keyframes timeline {
+  10%,
+  20%,
+  50%,
+  70%,
+  90% {
+    box-shadow: 0 0 5px 2px #ff9bad;
+  }
+  10%,
+  30%,
+  0%,
+  to,
+  64%,
+  80% {
+    box-shadow:
+      0 0 5px 2px #ff9bad,
+      0 0 15px 5px #ff97aa,
+      0 0 110px 20px #ffc0cc;
+  }
+}
+@keyframes timeline2 {
+  0% {
+    box-shadow: 0 0 5px 2px #ff9bad;
+  }
+  to {
+    box-shadow:
+      0 0 5px 2px #ff9bad,
+      0 0 15px 5px #ff97aa,
+      0 0 110px 20px #ffc0cc;
+  }
+}
+@media only screen and (max-width: 1400px) {
+  .reference-portfolio .career-section h2 {
+    font-size: 50px;
+    line-height: 50px;
+  }
+  .reference-portfolio .career-info h4 {
+    font-size: 22px;
+    line-height: 24px;
+    width: 180px;
+  }
+  .reference-portfolio .career-info h5 {
+    font-size: 17px;
+  }
+  .reference-portfolio .career-info h3 {
+    font-size: 40px;
+  }
+  .reference-portfolio .career-info-box p {
+    font-size: 14px;
+  }
+  .reference-portfolio .career-info-in {
+    width: 45%;
+    gap: 20px;
+  }
+  .reference-portfolio .career-info-box p {
+    width: 45%;
+  }
+}
+@media only screen and (min-width: 600px) and (max-width: 767px) {
+  .reference-portfolio .career-section h2 {
+    font-size: 42px;
+    line-height: 44px;
+  }
+  .reference-portfolio .career-info h3 {
+    font-size: 36px;
+  }
+  .reference-portfolio .career-info h4 {
+    font-size: 20px;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+  .reference-portfolio .career-section h2 {
+    font-size: 48px;
+    line-height: 48px;
+  }
+  .reference-portfolio .career-info h3 {
+    font-size: 38px;
+  }
+}
+@media only screen and (max-width: 1025px) {
+  .reference-portfolio .career-section {
+    padding: 100px 0 70px;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+@media only screen and (max-width: 900px) {
+  .reference-portfolio .career-info-box {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 70px;
+  }
+  .reference-portfolio .career-info-in,
+  .reference-portfolio .career-info-box p {
+    width: 100%;
+    padding-left: 10%;
+    box-sizing: border-box;
+  }
+  .reference-portfolio .career-timeline {
+    left: 0%;
+  }
+  .reference-portfolio .career-container {
+    width: calc(100% - 25px);
+  }
+}
+@media only screen and (max-width: 600px) {
+  .reference-portfolio .career-info {
+    margin: 0;
+  }
+  .reference-portfolio .career-section h2 {
+    width: 100%;
+    font-size: 45px;
+    line-height: 45px;
+    margin-top: 0;
+  }
+  .reference-portfolio .career-info-in {
+    gap: 0px;
+  }
+  .reference-portfolio .career-info h3 {
+    font-size: 33px;
+  }
+  .reference-portfolio .career-info-in,
+  .reference-portfolio .career-info-box p {
+    padding-left: 5%;
+  }
+  .reference-portfolio .career-section {
+    padding-top: 90px;
+    margin-top: 0;
+    align-items: start;
+    place-items: inherit;
+    justify-content: left;
+  }
+}
+.reference-portfolio .contact-section {
+  margin: 0 auto auto;
+  padding-bottom: 150px;
+  position: relative;
+  z-index: 1;
+  background-color: var(--backgroundColor);
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.reference-portfolio .contact-section h3 {
+  font-size: 32px;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: 0 0 30px;
+}
+.reference-portfolio .contact-flex {
+  display: flex;
+  justify-content: space-between;
+}
+.reference-portfolio .contact-flex h4 {
+  font-weight: 500;
+  margin: 0;
+  opacity: 0.6;
+  font-size: 14px;
+}
+.reference-portfolio .contact-box {
+  display: flex;
+  flex-direction: column;
+}
+.reference-portfolio .contact-flex p {
+  margin-top: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+.reference-portfolio a.contact-social {
+  font-size: 16px;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 8px;
+}
+.reference-portfolio .contact-box h2 {
+  font-weight: 400;
+  font-size: 16px;
+  margin: 0;
+  line-height: 22px;
+}
+.reference-portfolio .contact-box h2 > span {
+  color: var(--accentColor);
+}
+.reference-portfolio .contact-box h5 {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 14px;
+  display: flex;
+  gap: 8px;
+  opacity: 0.5;
+}
+@media only screen and (min-width: 600px) {
+  .reference-portfolio .contact-section h3 {
+    font-size: 40px;
+  }
+  .reference-portfolio .contact-box h2,
+  .reference-portfolio a.contact-social {
+    font-size: 18px;
+  }
+  .reference-portfolio .contact-flex h4,
+  .reference-portfolio .contact-flex p {
+    font-size: 15px;
+  }
+}
+@media only screen and (min-width: 900px) {
+  .reference-portfolio .contact-section h3 {
+    font-size: 48px;
+  }
+  .reference-portfolio .contact-box h2 {
+    font-size: 20px;
+  }
+  .reference-portfolio a.contact-social {
+    font-size: 22px;
+  }
+}
+@media only screen and (min-width: 1300px) {
+  .reference-portfolio .contact-section h3 {
+    font-size: 55px;
+  }
+  .reference-portfolio .contact-box h2 {
+    font-size: 22px;
+  }
+  .reference-portfolio a.contact-social {
+    font-size: 24px;
+  }
+}
+@media only screen and (min-width: 1600px) {
+  .reference-portfolio .contact-section h3 {
+    font-size: 60px;
+    margin-bottom: 40px;
+  }
+  .reference-portfolio .contact-box h2 {
+    font-size: 23px;
+  }
+  .reference-portfolio a.contact-social {
+    font-size: 25px;
+  }
+  .reference-portfolio .contact-flex p {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  .reference-portfolio .contact-box h5 {
+    font-size: 20px;
+    line-height: 20px;
+    gap: 10px;
+  }
+}
+@media only screen and (max-width: 900px) {
+  .reference-portfolio .contact-flex {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .reference-portfolio .contact-flex p {
+    margin-bottom: 0;
+  }
+  .reference-portfolio .contact-flex h4 {
+    margin-top: 20px;
+  }
+  .reference-portfolio .contact-section {
+    margin-top: 50px;
+    padding-bottom: 50px;
+  }
+  .reference-portfolio .contact-container {
+    width: calc(100% - 25px);
+  }
+}
+.reference-portfolio .cursor-main {
+  --size: 0px;
+  position: fixed;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50px;
+  pointer-events: none;
+  z-index: 99;
+  background-color: #ffc3ce;
+  box-shadow: 0 0 30px #ff839a;
+  mix-blend-mode: difference;
+  transition:
+    top 0.3s ease-out,
+    left 0.3s ease-out,
+    width 0.3s ease-out,
+    height 0.3s ease-out;
+}
+.reference-portfolio .cursor-icons {
+  top: 10px;
+  left: 10px;
+  height: calc(var(--cursorH) - 20px);
+  transition:
+    all 0.5s ease-out,
+    height 0.5s ease-in-out;
+}
+.reference-portfolio .cursor-disable {
+  --size: 0px;
+}
+@media only screen and (min-width: 600px) {
+  .reference-portfolio .cursor-main {
+    --size: 50px;
+  }
+  .reference-portfolio .cursor-disable {
+    --size: 0px;
+  }
+}
+.reference-portfolio .mobile-photo {
+  display: none;
+}
+@media only screen and (max-width: 768px) {
+  .reference-portfolio .character-model {
+    display: none !important;
+  }
+  .reference-portfolio .landing-section,
+  .reference-portfolio .landing-container {
+    height: auto !important;
+    min-height: 100vh;
+    max-width: 100vw;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px 40px;
+  }
+  .reference-portfolio .landing-intro {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    padding-top: 40px;
+    margin-bottom: 20px;
+    z-index: 10;
+    text-align: center;
+    width: 100% !important;
+    order: 1;
+    height: auto !important;
+  }
+  .reference-portfolio .landing-intro h1 {
+    word-spacing: 0.1em;
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+    margin: 0;
+  }
+  .reference-portfolio .landing-intro h1 br {
+    display: block;
+    content: " ";
+    margin-bottom: 5px;
+  }
+  .reference-portfolio .landing-info {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    text-align: center;
+    margin-top: 20px;
+    z-index: 10;
+    background: transparent;
+    padding-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    height: auto !important;
+    width: 100% !important;
+    order: 3;
+  }
+  .reference-portfolio .landing-info h3 {
+    text-align: center;
+    display: none;
+  }
+  .reference-portfolio .landing-info h2,
+  .reference-portfolio h2.landing-info-h2,
+  .reference-portfolio .landing-h2-1,
+  .reference-portfolio .landing-h2-info {
+    position: static !important;
+    display: block;
+    width: auto;
+    margin: 0 !important;
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    white-space: normal;
+    text-align: center;
+    height: auto !important;
+    transform: none !important;
+  }
+  .reference-portfolio .landing-h2-1 {
+    font-size: 24px !important;
+    color: var(--accentColor);
+    font-weight: 700;
+  }
+  .reference-portfolio .landing-h2-info {
+    font-size: 18px !important;
+    color: #ffffffe6;
+  }
+  .reference-portfolio .landing-info-h2:after {
+    display: none;
+  }
+  .reference-portfolio .mobile-photo {
+    display: block;
+    position: relative !important;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    z-index: 1;
+    order: 2;
+    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    pointer-events: none;
+    transform: none !important;
+  }
+  .reference-portfolio .mobile-photo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(255, 164, 181, 0.4));
+  }
+}
+.reference-portfolio .landing-section {
+  width: 100%;
+  max-width: var(--cMaxWidth);
+  margin: auto;
+  position: relative;
+  height: var(--vh);
+}
+.reference-portfolio .landing-container {
+  width: var(--cWidth);
+  margin: auto;
+  height: 100%;
+  position: relative;
+  max-width: var(--cMaxWidth);
+}
+.reference-portfolio .landing-circle1 {
+  top: 0%;
+  left: 0%;
+  z-index: 15;
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background-color: #ff8da2;
+  box-shadow: inset -50px 40px 50px #ff002f99;
+  filter: blur(60px);
+  border-radius: 50%;
+  animation: loadingCircle 5s linear infinite;
+}
+.reference-portfolio .nav-fade {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 130px;
+  background-image: linear-gradient(
+    0deg,
+    transparent,
+    var(--backgroundColor) 70%
+  );
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  left: 0;
+}
+@keyframes loadingCircle {
+  0% {
+    transform: translate(-95%, -75%) rotate(0);
+  }
+  to {
+    transform: translate(-95%, -75%) rotate(360deg);
+  }
+}
+.reference-portfolio .landing-circle2 {
+  top: 50%;
+  right: 0%;
+  transform: translate(calc(100% - 2px), -50%);
+  z-index: 9;
+  position: fixed;
+  display: none;
+  width: 300px;
+  height: 300px;
+  background-color: #ff8da2;
+  box-shadow: inset -50px 40px 50px #ff002f99;
+  filter: blur(50px);
+  border-radius: 50%;
+  animation: loadingCircle2 5s linear infinite;
+}
+@keyframes loadingCircle2 {
+  to {
+    transform: translate(calc(100% - 2px), -50%) rotate(360deg);
+  }
+}
+.reference-portfolio .landing-video,
+.reference-portfolio .landing-image {
+  position: absolute;
+  bottom: 0;
+  height: 95%;
+  left: 50%;
+  transform: translate(-50%);
+}
+.reference-portfolio .landing-image img {
+  height: 100%;
+  z-index: 2;
+  position: relative;
+}
+.reference-portfolio .character-rim {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  z-index: 1;
+  background-color: #f89bac;
+  transform: translate(-50%, 36%) scaleX(1.4);
+  box-shadow: inset 66px 35px 85px #ff002fa6;
+  filter: blur(50px);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 100%) scale(1.4);
+  opacity: 0;
+}
+.reference-portfolio .character-model {
+  height: 80%;
+  height: 80vh;
+  position: absolute;
+  max-width: 1920px;
+  max-height: 1080px;
+  transform: translate(-50%);
+  width: 100%;
+  left: 50%;
+  z-index: 0;
+  bottom: 50px;
+  pointer-events: inherit;
+}
+.reference-portfolio .character-model:after {
+  content: "";
+  width: 100vw;
+  height: 250px;
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--backgroundColor) 70%
+  );
+  bottom: -50px;
+  left: 50%;
+  transform: translate(-50%);
+  z-index: 9;
+  position: absolute;
+}
+.reference-portfolio .character-model:before {
+  content: "";
+  width: 100vw;
+  height: 700px;
+  background-color: var(--backgroundColor);
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%);
+  z-index: 9;
+  position: absolute;
+}
+.reference-portfolio .character-loaded .character-rim {
+  animation: backlight 3s forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+.reference-portfolio .character-model canvas {
+  position: relative;
+  pointer-events: none;
+  z-index: 2;
+}
+.reference-portfolio .character-hover {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.reference-portfolio .landing-intro {
+  position: absolute;
+  z-index: 9;
+  top: 5%;
+  left: 0;
+}
+.reference-portfolio .landing-intro h2 {
+  margin: 0;
+  color: var(--accentColor);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+.reference-portfolio .landing-intro h1 {
+  margin: 0;
+  letter-spacing: 2px;
+  font-size: 28px;
+  line-height: 28px;
+  font-weight: 500;
+  font-family: var(--font-display), var(--font-korean), sans-serif;
+}
+.reference-portfolio .landing-info {
+  position: absolute;
+  right: 50%;
+  transform: translate(50%);
+  bottom: 40px;
+  top: inherit;
+  z-index: 9;
+}
+.reference-portfolio .landing-info h3 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-weight: 300;
+  color: var(--accentColor);
+  margin: 0;
+}
+.reference-portfolio .landing-info h2 {
+  margin: -20px 0 0 20px;
+  font-family: var(--font-display), var(--font-korean), sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 40px;
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.reference-portfolio .landing-h2-info {
+  white-space: nowrap;
+}
+.reference-portfolio .landing-h2-info-1 {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+.reference-portfolio h2.landing-info-h2 {
+  color: #ff8198;
+  font-size: 36px;
+  width: 150%;
+  font-family: var(--font-display), var(--font-korean), sans-serif;
+  font-weight: 600;
+  position: relative;
+  margin: 0 0 0 -5px;
+}
+.reference-portfolio .landing-h2-2 {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+.reference-portfolio .landing-info-h2:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 120%;
+  z-index: 3;
+  background-image: linear-gradient(
+    0deg,
+    var(--backgroundColor) 40%,
+    rgba(0, 0, 0, 0) 110%
+  );
+  top: 0;
+  left: 0;
+}
+@media screen and (min-width: 500px) {
+  .reference-portfolio .landing-circle2 {
+    display: block;
+  }
+  .reference-portfolio .character-model {
+    z-index: 0;
+  }
+  .reference-portfolio .landing-info h3,
+  .reference-portfolio .landing-intro h2 {
+    font-size: 18px;
+  }
+  .reference-portfolio .landing-intro h1 {
+    font-size: 30px;
+    line-height: 30px;
+  }
+  .reference-portfolio .landing-info h2 {
+    font-size: 35px;
+    line-height: 40px;
+  }
+  .reference-portfolio h2.landing-info-h2 {
+    font-size: 38px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .reference-portfolio .character-model {
+    height: 80vh;
+  }
+  .reference-portfolio .landing-intro h2 {
+    font-size: 25px;
+  }
+  .reference-portfolio .landing-intro h1 {
+    font-size: 40px;
+    line-height: 35px;
+  }
+  .reference-portfolio .landing-info h3 {
+    font-size: 25px;
+  }
+  .reference-portfolio .landing-info h2 {
+    font-size: 45px;
+    line-height: 42px;
+  }
+  .reference-portfolio h2.landing-info-h2 {
+    font-size: 55px;
+  }
+}
+@media screen and (min-width: 1025px) {
+  .reference-portfolio .character-model {
+    height: 100vh;
+    bottom: 0;
+    z-index: 11;
+    position: fixed;
+  }
+  .reference-portfolio .character-model:after,
+  .reference-portfolio .character-model:before {
+    display: none;
+  }
+  .reference-portfolio .landing-intro {
+    top: 40%;
+    left: auto;
+    right: 66%;
+    transform: translateY(-50%);
+  }
+  .reference-portfolio .landing-info {
+    bottom: auto;
+    top: 51%;
+    z-index: inherit;
+    text-align: left;
+    transform: translateY(-50%);
+    right: auto;
+    left: 66%;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .reference-portfolio .landing-intro {
+    top: 40%;
+    left: auto;
+    right: 70%;
+    transform: translateY(-50%);
+  }
+  .reference-portfolio .landing-info {
+    bottom: auto;
+    top: 51%;
+    z-index: inherit;
+    text-align: left;
+    transform: translateY(-50%);
+    right: auto;
+    left: 70%;
+  }
+}
+@media screen and (min-width: 1600px) {
+  .reference-portfolio .landing-intro h2 {
+    font-size: 35px;
+  }
+  .reference-portfolio .landing-intro h1 {
+    font-size: 60px;
+    line-height: 55px;
+  }
+  .reference-portfolio .landing-info h3 {
+    font-size: 35px;
+  }
+  .reference-portfolio .landing-info h2 {
+    font-size: 65px;
+    line-height: 62px;
+  }
+  .reference-portfolio h2.landing-info-h2 {
+    font-size: 75px;
+  }
+}
+.reference-portfolio .icons-section {
+  position: fixed;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  bottom: 0;
+  z-index: 99;
+  left: 50%;
+  transform: translate(-50%);
+}
+.reference-portfolio .social-icons {
+  position: absolute;
+  left: -20px;
+  bottom: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  padding: 10px;
+}
+.reference-portfolio .social-icons:hover {
+  transition: 0.3s;
+  color: var(--backgroundColor);
+}
+.reference-portfolio .social-icons a:hover {
+  color: var(--backgroundColor);
+}
+.reference-portfolio .social-icons span {
+  width: 50px;
+  height: 50px;
+  position: relative;
+  display: flex;
+}
+.reference-portfolio .social-icons a {
+  --siLeft: 50%;
+  --siTop: 50%;
+  position: absolute;
+  left: var(--siLeft, 50%);
+  top: var(--siTop, 50%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  font-size: 23px;
+  will-change: left, top;
+  transition: transform 0.3s ease-out;
+}
+.reference-portfolio .resume-button {
+  position: absolute;
+  z-index: 99;
+  display: flex;
+  gap: 5px;
+  bottom: 40px;
+  right: 0;
+  width: auto;
+  text-wrap: nowrap;
+  letter-spacing: 4px;
+  font-size: 15px;
+  line-height: 15px;
+  font-weight: 600;
+  color: #5e5e5e;
+  cursor: pointer;
+  transition: 0.5s;
+  transform-origin: left bottom;
+  transform: translate(100%) rotate(-90deg);
+}
+.reference-portfolio .resume-button:hover {
+  color: #fff;
+}
+.reference-portfolio div.resume-button span {
+  color: #fff;
+  font-size: 17px;
+  margin-top: -1px;
+  display: flex;
+  align-items: center;
+}
+.reference-portfolio .check-line {
+  position: fixed;
+  top: 655px;
+  left: 0;
+  height: 1px;
+  background-color: #fff;
+  width: 100%;
+  z-index: 99999;
+}
+@media only screen and (min-width: 900px) {
+  .reference-portfolio .social-icons {
+    display: flex;
+    gap: 20px;
+  }
+  .reference-portfolio .social-icons a {
+    font-size: 28px;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .reference-portfolio .resume-button {
+    transform: none;
+    font-size: 20px;
+    line-height: 20px;
+  }
+  .reference-portfolio div.resume-button span {
+    font-size: 23px;
+    margin-top: -1.5px;
+  }
+}
+.reference-portfolio .whatIDO {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  place-items: center;
+  position: relative;
+  opacity: 1;
+  height: 100vh;
+  width: var(--cWidth);
+  max-width: 1920px;
+  margin: auto;
+  z-index: 9;
+}
+.reference-portfolio .what-box {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 9;
+}
+.reference-portfolio .what-box h2 {
+  font-size: calc(4vw + 25px);
+  line-height: calc(4vw + 20px);
+  font-weight: 600;
+  margin-right: 10%;
+  margin-bottom: 100px;
+}
+.reference-portfolio .hat-h2 {
+  font-style: italic;
+}
+.reference-portfolio .do-h2 {
+  color: var(--accentColor);
+}
+.reference-portfolio .what-box-in {
+  flex-direction: column;
+  height: 500px;
+  margin-left: 200px;
+  position: relative;
+  display: flex;
+}
+.reference-portfolio .what-content {
+  width: 450px;
+  height: 33%;
+  min-height: 50%;
+  transition: 0.5s;
+  position: relative;
+  padding: 50px;
+  box-sizing: border-box;
+}
+.reference-portfolio .what-noTouch:hover,
+.reference-portfolio .what-content-active {
+  min-height: 67%;
+  padding: 40px 50px;
+}
+.reference-portfolio .what-noTouch:hover ~ .what-content,
+.reference-portfolio .what-box-in:hover .what-noTouch:not(:hover),
+.reference-portfolio .what-content.what-sibling {
+  min-height: 33%;
+  padding: 10px 50px;
+}
+.reference-portfolio .what-content h3 {
+  font-size: 35px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+.reference-portfolio .what-content p {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 200;
+  letter-spacing: 0.7px;
+}
+.reference-portfolio .what-content h4 {
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.3;
+}
+.reference-portfolio .what-content-in {
+  opacity: 0;
+  animation: whatFlicker 0.5s 1 forwards;
+  animation-delay: 1s;
+}
+@keyframes whatFlicker {
+  0%,
+  25%,
+  35%,
+  60% {
+    opacity: 0;
+  }
+  30%,
+  50%,
+  40%,
+  to {
+    opacity: 1;
+  }
+}
+.reference-portfolio .what-content:before,
+.reference-portfolio .what-corner:before,
+.reference-portfolio .what-content:after,
+.reference-portfolio .what-corner:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  border: 4px solid #fff;
+  opacity: 0;
+  animation: whatCorners 0.2s 1 forwards;
+  animation-delay: 0.5s;
+}
+@keyframes whatCorners {
+  to {
+    opacity: 1;
+  }
+}
+.reference-portfolio .what-content:before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+.reference-portfolio .what-corner:before {
+  top: -2px;
+  right: -2px;
+  border-left: none;
+  border-bottom: none;
+}
+.reference-portfolio .what-content:after {
+  bottom: -2px;
+  left: -2px;
+  border-top: none;
+  border-right: none;
+}
+.reference-portfolio .what-corner:after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+.reference-portfolio .what-arrow {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #fff;
+}
+.reference-portfolio .what-arrow:before {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  border-left: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  transition: 0.5s;
+  width: 10px;
+  height: 10px;
+}
+.reference-portfolio .what-noTouch:hover .what-arrow:before,
+.reference-portfolio .what-content-active .what-arrow:before {
+  transform: translate(-50%, -20%) rotate(-225deg);
+}
+.reference-portfolio .what-border1 {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  left: 50%;
+  transform: translate(-50%);
+  height: 100%;
+  transition: 0.5s;
+  max-width: 0%;
+  overflow: hidden;
+  opacity: 0.8;
+  animation: whatBorders 1.2s 1 forwards;
+}
+.reference-portfolio .what-border1 svg {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  width: 450px;
+}
+.reference-portfolio .what-border2 {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 100%;
+  max-height: 0%;
+  overflow: hidden;
+  transition: 0.5s;
+  opacity: 0.8;
+  animation: whatBorders 1.2s 1 forwards;
+}
+.reference-portfolio .what-border2 svg {
+  height: 500px;
+  top: 50%;
+  transform: translateY(-50%);
+  position: absolute;
+}
+.reference-portfolio .what-content-in {
+  height: 100%;
+  overflow: hidden;
+}
+.reference-portfolio .what-content-in h5 {
+  font-weight: 300;
+  opacity: 0.5;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-family: var(--font-display), var(--font-korean), sans-serif;
+  margin-bottom: 5px;
+}
+@keyframes whatBorders {
+  80% {
+    opacity: 0.8;
+  }
+  to {
+    max-height: 100%;
+    max-width: 100%;
+    opacity: 0.2;
+  }
+}
+.reference-portfolio .what-content-flex {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.reference-portfolio .what-tags {
+  font-size: 13px;
+  font-weight: 400;
+  padding: 2px 7px;
+  background-color: #ffffff26;
+  border: 1px solid #ffffff50;
+  border-radius: 30px;
+}
+@media only screen and (max-width: 1600px) {
+  .reference-portfolio .what-box h2 {
+    margin-right: 18%;
+  }
+}
+@media only screen and (max-width: 1400px) {
+  .reference-portfolio .what-box h2 {
+    margin-right: 20%;
+  }
+  .reference-portfolio .what-box-in {
+    height: 400px;
+  }
+  .reference-portfolio .what-content h3 {
+    font-size: 28px;
+  }
+  .reference-portfolio .what-content {
+    padding: 30px;
+    width: 400px;
+  }
+  .reference-portfolio .what-content p {
+    font-size: 13px;
+  }
+  .reference-portfolio .what-noTouch:hover,
+  .reference-portfolio .what-content-active {
+    padding: 20px 30px;
+  }
+  .reference-portfolio .what-noTouch:hover ~ .what-content,
+  .reference-portfolio .what-box-in:hover .what-noTouch:not(:hover),
+  .reference-portfolio .what-content.what-sibling {
+    padding: 10px 30px;
+  }
+  .reference-portfolio .what-tags {
+    font-size: 12px;
+  }
+}
+@media only screen and (max-width: 1400px) {
+  .reference-portfolio .what-box-in {
+    margin-left: 50px;
+  }
+  .reference-portfolio .what-content {
+    width: 380px;
+  }
+}
+@media only screen and (max-width: 1024px) {
+  .reference-portfolio .whatIDO {
+    height: auto;
+    padding: 50px 0;
+  }
+  .reference-portfolio .what-box-in {
+    height: 500px;
+    margin-left: -50px;
+  }
+  .reference-portfolio .what-content {
+    padding: 50px;
+    width: 500px;
+  }
+  .reference-portfolio .what-content p {
+    font-size: 14px;
+  }
+  .reference-portfolio .what-noTouch:hover,
+  .reference-portfolio .what-content-active {
+    min-height: 67%;
+    padding: 50px;
+  }
+  .reference-portfolio .what-noTouch:hover ~ .what-content,
+  .reference-portfolio .what-box-in:hover .what-noTouch:not(:hover),
+  .reference-portfolio .what-content.what-sibling {
+    min-height: 33%;
+    padding: 10px 50px;
+  }
+}
+@media only screen and (max-width: 900px) {
+  .reference-portfolio .whatIDO {
+    flex-direction: column;
+  }
+  .reference-portfolio .what-box h2 {
+    margin: 50px 0;
+    font-size: 55px;
+    line-height: 53px;
+  }
+  .reference-portfolio .what-box:first-child {
+    justify-content: left;
+  }
+  .reference-portfolio .what-box:last-child {
+    height: 500px;
+  }
+  .reference-portfolio .what-box {
+    width: 500px;
+    max-width: calc(100% - 50px);
+    margin: auto;
+  }
+  .reference-portfolio .what-content {
+    width: 100%;
+  }
+  .reference-portfolio .what-box-in {
+    margin-left: 0;
+    height: 450px;
+  }
+  .reference-portfolio .what-content h5,
+  .reference-portfolio .what-content-flex {
+    opacity: 0;
+    transition: 0.3s;
+  }
+  .reference-portfolio .what-noTouch:hover h5,
+  .reference-portfolio .what-content-active h5,
+  .reference-portfolio .what-noTouch:hover .what-content-flex,
+  .reference-portfolio .what-content-active .what-content-flex {
+    opacity: 1;
+  }
+  .reference-portfolio .what-content {
+    padding: 30px;
+  }
+  .reference-portfolio .what-content p {
+    font-size: 11px;
+  }
+  .reference-portfolio .what-noTouch:hover,
+  .reference-portfolio .what-content-active {
+    padding: 10px 30px;
+  }
+  .reference-portfolio .what-tags {
+    font-size: 11px;
+  }
+  .reference-portfolio .what-noTouch:hover ~ .what-content,
+  .reference-portfolio .what-box-in:hover .what-noTouch:not(:hover),
+  .reference-portfolio .what-content.what-sibling {
+    padding: 5px 30px;
+  }
+  .reference-portfolio .what-content h3 {
+    font-size: 25px;
+  }
+}
+@media only screen and (max-width: 550px) {
+  .reference-portfolio .whatIDO {
+    place-items: inherit;
+    align-items: start;
+    justify-content: left;
+  }
+  .reference-portfolio .what-box {
+    max-width: calc(100% - 25px);
+    margin: 0;
+  }
+}
+@media only screen and (min-width: 1950px) {
+  .reference-portfolio .what-box h2 {
+    font-size: 7rem;
+    line-height: 6.8rem;
+  }
+}
+.reference-portfolio .work-section h2 {
+  margin-top: 100px;
+  font-size: 70px;
+  font-weight: 500;
+}
+.reference-portfolio .work-section h2 > span {
+  color: var(--accentColor);
+}
+.reference-portfolio .work-section {
+  transition: 0s;
+  height: 100vh;
+  box-sizing: border-box;
+  will-change: transform;
+}
+.reference-portfolio .work-container {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-content: stretch;
+}
+.reference-portfolio .work-flex {
+  width: 100%;
+  display: flex;
+  height: 100%;
+  margin-left: -80px;
+  padding-right: 120px;
+  position: relative;
+}
+.reference-portfolio .work-box {
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  width: 600px;
+  box-sizing: border-box;
+  border-right: 1px solid #363636;
+  flex-shrink: 0;
+  gap: 50px;
+  justify-content: start;
+}
+.reference-portfolio .work-flex .work-box:nth-child(2n) {
+  flex-direction: column-reverse;
+}
+.reference-portfolio .work-flex:before,
+.reference-portfolio .work-flex:after {
+  content: "";
+  width: 50000vw;
+  height: 1px;
+  background-color: #363636;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%);
+}
+.reference-portfolio .work-flex:after {
+  top: 100%;
+}
+.reference-portfolio .work-title {
+  justify-content: space-between;
+  display: flex;
+  width: 100%;
+  margin-bottom: 20px;
+}
+.reference-portfolio .work-title > div {
+  text-align: right;
+}
+.reference-portfolio .work-title h3 {
+  font-size: 50px;
+  line-height: 50px;
+  margin: 0;
+  font-weight: 600;
+}
+.reference-portfolio .work-info h4 {
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0;
+}
+.reference-portfolio .work-info p {
+  font-weight: 200;
+  color: #adacac;
+  margin: 3px 0 0;
+}
+.reference-portfolio .work-info > p {
+  width: 90%;
+}
+.reference-portfolio .work-image {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+.reference-portfolio .work-image-in {
+  position: relative;
+}
+.reference-portfolio .work-link {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: var(--backgroundColor);
+  width: 50px;
+  border-radius: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  box-shadow:
+    0 0 10px #ffffff80,
+    inset 0 0 10px #393939;
+  transition: 0.3s;
+  opacity: 0;
+}
+.reference-portfolio .work-image a:hover {
+  color: inherit;
+}
+.reference-portfolio .work-image a:hover .work-link {
+  opacity: 1;
+}
+.reference-portfolio .work-image video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-color: #000;
+  object-fit: cover;
+}
+.reference-portfolio .work-image img {
+  max-width: 100%;
+  max-height: 350px;
+}
+@media only screen and (max-height: 900px) {
+  .reference-portfolio .work-image img {
+    max-height: 250px;
+  }
+  .reference-portfolio .work-box {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .reference-portfolio .work-section h2 {
+    font-size: 60px;
+    margin-bottom: 30px;
+    margin-top: 70px;
+  }
+}
+@media only screen and (max-width: 1400px) {
+  .reference-portfolio .work-title h3 {
+    font-size: 35px;
+  }
+  .reference-portfolio .work-info p {
+    font-size: 13px;
+  }
+  .reference-portfolio .work-info h4 {
+    font-size: 15px;
+  }
+  .reference-portfolio .work-box {
+    width: 450px;
+    padding: 50px;
+  }
+  .reference-portfolio .work-flex {
+    margin-left: -50px;
+    padding-right: 75px;
+  }
+  .reference-portfolio .work-section h2 {
+    font-size: 50px;
+  }
+}
+@media only screen and (max-width: 1400px) {
+  .reference-portfolio .work-box {
+    width: 350px;
+    padding: 30px;
+  }
+  .reference-portfolio .work-flex {
+    margin-left: -30px;
+    padding-right: 45px;
+  }
+}
+@media only screen and (max-height: 650px) {
+  .reference-portfolio .work-image img {
+    max-height: 200px;
+  }
+  .reference-portfolio .work-section h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+  .reference-portfolio .work-box {
+    gap: 20px;
+  }
+}
+@media only screen and (max-width: 1025px) {
+  .reference-portfolio .work-container {
+    align-content: normal;
+  }
+  .reference-portfolio .work-flex {
+    height: auto;
+  }
+}
+.reference-portfolio .work-box-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: none;
+}
+.reference-portfolio .see-all-works {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.reference-portfolio .see-all-works h3 {
+  font-size: 32px;
+  font-weight: 500;
+  color: #fff;
+}
+.reference-portfolio .see-all-works p {
+  font-size: 16px;
+  color: #fff9;
+  max-width: 250px;
+}
+.reference-portfolio .see-all-btn {
+  display: inline-block;
+  padding: 15px 35px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #000;
+  background: var(--accentColor);
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+.reference-portfolio .see-all-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px #ffa4b566;
+}
+@media only screen and (max-width: 768px) {
+  .reference-portfolio .work-section {
+    height: auto;
+    min-height: auto;
+  }
+  .reference-portfolio .work-flex {
+    flex-direction: column;
+    margin-left: 0;
+    padding-right: 0;
+    gap: 0;
+  }
+  .reference-portfolio .work-box {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 15px;
+    border-right: none;
+    border-bottom: 1px solid #363636;
+    gap: 20px;
+  }
+  .reference-portfolio .work-flex .work-box:nth-child(2n) {
+    flex-direction: column;
+  }
+  .reference-portfolio .work-section h2 {
+    font-size: 36px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+  }
+  .reference-portfolio .work-title h3 {
+    font-size: 30px;
+    line-height: 30px;
+  }
+  .reference-portfolio .work-info h4 {
+    font-size: 18px;
+  }
+  .reference-portfolio .work-image img {
+    max-height: 200px;
+  }
+  .reference-portfolio .work-box-cta {
+    padding: 40px 20px;
+    border-bottom: none;
+  }
+  .reference-portfolio .see-all-works h3 {
+    font-size: 24px;
+  }
+  .reference-portfolio .see-all-works p {
+    font-size: 14px;
+  }
+}
+.reference-portfolio .techstack-new {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 80px 0;
+}
+.reference-portfolio .techstack-video-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.reference-portfolio .techstack-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reference-portfolio .techstack-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #00000080;
+  z-index: 1;
+}
+.reference-portfolio .techstack-video-container:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to bottom, #0b080c 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.reference-portfolio .techstack-video-container:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to top, #0b080c 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.reference-portfolio .techstack-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.reference-portfolio .techstack-content h2 {
+  font-size: 70px;
+  text-align: center;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+  background: linear-gradient(180deg, #fff, #ffb6c4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.reference-portfolio .techstack-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.reference-portfolio .techstack-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.reference-portfolio .techstack-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 68px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #ffffff08;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+.reference-portfolio .techstack-item:hover {
+  transform: translateY(-6px) scale(1.08);
+  background: #ffa4b51a;
+  border-color: var(--accentColor);
+  box-shadow: 0 8px 30px #ffa4b540;
+}
+.reference-portfolio .techstack-item img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.2) brightness(1.5);
+  opacity: 0.85;
+  transition:
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+.reference-portfolio .techstack-item:hover img {
+  filter: none;
+  opacity: 1;
+}
+.reference-portfolio .techstack-item span {
+  font-size: 9px;
+  color: #ffffffb3;
+  margin-top: 5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 50px;
+}
+.reference-portfolio .techstack-item:hover span {
+  color: #fff;
+}
+@media screen and (max-width: 1200px) {
+  .reference-portfolio .techstack-content {
+    max-width: 900px;
+  }
+  .reference-portfolio .techstack-item {
+    width: 50px;
+    height: 62px;
+  }
+  .reference-portfolio .techstack-item img {
+    width: 26px;
+    height: 26px;
+  }
+  .reference-portfolio .techstack-item span {
+    font-size: 8px;
+  }
+}
+@media screen and (max-width: 900px) {
+  .reference-portfolio .techstack-content h2 {
+    font-size: 50px;
+    margin-bottom: 35px;
+  }
+  .reference-portfolio .techstack-pyramid,
+  .reference-portfolio .techstack-row {
+    gap: 8px;
+  }
+  .reference-portfolio .techstack-item {
+    width: 45px;
+    height: 56px;
+    padding: 6px;
+  }
+  .reference-portfolio .techstack-item img {
+    width: 22px;
+    height: 22px;
+  }
+  .reference-portfolio .techstack-item span {
+    font-size: 7px;
+    max-width: 42px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .reference-portfolio .techstack-content h2 {
+    font-size: 36px;
+  }
+  .reference-portfolio .techstack-pyramid,
+  .reference-portfolio .techstack-row {
+    gap: 6px;
+  }
+  .reference-portfolio .techstack-item {
+    width: 40px;
+    height: 50px;
+    padding: 5px;
+    border-radius: 8px;
+  }
+  .reference-portfolio .techstack-item img {
+    width: 20px;
+    height: 20px;
+  }
+  .reference-portfolio .techstack-item span {
+    font-size: 6px;
+    max-width: 38px;
+    margin-top: 3px;
+  }
+}
+.reference-portfolio .cta-section {
+  width: 100%;
+  padding: 80px 20px;
+  background-color: var(--backgroundColor);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.reference-portfolio .cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+.reference-portfolio .cta-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+.reference-portfolio .cta-btn-play {
+  background: #ffffff14;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.reference-portfolio .cta-btn-play:hover {
+  background: #ffffff1f;
+  box-shadow: 0 8px 30px #ffffff1a;
+  transform: translateY(-2px);
+}
+.reference-portfolio .cta-btn-hire {
+  background: var(--accentColor);
+  color: #000;
+  border: 1px solid var(--accentColor);
+}
+.reference-portfolio .cta-btn-hire:hover {
+  box-shadow: 0 8px 30px #ffa4b559;
+  transform: translateY(-2px);
+}
+@media only screen and (max-width: 768px) {
+  .reference-portfolio .cta-section {
+    padding: 60px 20px;
+  }
+  .reference-portfolio .cta-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .reference-portfolio .cta-btn {
+    justify-content: center;
+    padding: 12px 28px;
+  }
+}
+
+.reference-portfolio .hover-link {
+  position: relative;
+  display: flex;
+  text-wrap: nowrap;
+  overflow: hidden;
+}
+.reference-portfolio .hover-in {
+  position: relative;
+  transition: 0.3s;
+}
+.reference-portfolio .hover-in div {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+.reference-portfolio .hover-link:hover .hover-in {
+  transform: translateY(-100%);
+  color: var(--accentColor);
+}
+.reference-portfolio .header {
+  display: flex;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  justify-content: space-between;
+  padding: 15px 0;
+  margin-bottom: -80px;
+  box-sizing: border-box;
+  position: fixed;
+  left: 50%;
+  transform: translate(-50%);
+  top: 0;
+  z-index: 9999;
+}
+.reference-portfolio .header ul {
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-gap: 20px;
+  row-gap: 6px;
+  align-items: end;
+}
+.reference-portfolio .header ul li {
+  margin-left: 0;
+  letter-spacing: 0.8px;
+  color: #ccc;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reference-portfolio .navbar-connect {
+  position: absolute;
+  display: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  font-weight: 500;
+}
+.reference-portfolio .navbar-title {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+@media only screen and (min-width: 500px) {
+  .reference-portfolio .header {
+    padding: 20px 0;
+  }
+  .reference-portfolio .header ul {
+    flex-direction: row;
+    align-items: center;
+    font-size: 14px;
+  }
+  .reference-portfolio .header ul li {
+    color: #eae5ec;
+  }
+  .reference-portfolio .navbar-title {
+    font-size: 16px;
+  }
+}
+@media only screen and (min-width: 900px) {
+  .reference-portfolio .navbar-connect {
+    display: block;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .reference-portfolio .header {
+    padding: 35px 0;
+  }
+  .reference-portfolio .header ul {
+    column-gap: 80px;
+    font-size: 16px;
+  }
+  .reference-portfolio .navbar-connect {
+    font-size: 16px;
+  }
+  .reference-portfolio .navbar-title {
+    font-size: 18px;
+  }
+}

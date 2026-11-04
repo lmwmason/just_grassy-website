@@ -65,7 +65,12 @@ import {
   SiKalilinux,
 } from "react-icons/si";
 import { FaSlack } from "react-icons/fa6";
-import type { Project, TimelineEntry, TechCategory, Certificate } from "@/types/content";
+import type {
+  Project,
+  TimelineEntry,
+  TechCategory,
+  Certificate,
+} from "@/types/content";
 
 /**
  * Core projects, ordered by the priority the author wants surfaced first.
@@ -75,11 +80,17 @@ import type { Project, TimelineEntry, TechCategory, Certificate } from "@/types/
 export const coreProjects: Project[] = [
   {
     slug: "drone-ground-effect",
-    title: "GES: Ground Effect Stabilizer — Onboard-Sensor-Based Feedforward Estimation of Ground Effect on Irregular Terrain via Machine Learning versus Analytical Models",
+    title:
+      "GES: Ground Effect Stabilizer — Onboard-Sensor-Based Feedforward Estimation of Ground Effect on Irregular Terrain via Machine Learning versus Analytical Models",
     summary:
       "Onboard-sensor-based feedforward estimation of ground effect over irregular terrain, comparing machine learning and analytical models for multirotor flight.",
     role: "Individual Research",
-    tags: ["Ground Effect", "Flight Dynamics", "Machine Learning", "Multirotor"],
+    tags: [
+      "Ground Effect",
+      "Flight Dynamics",
+      "Machine Learning",
+      "Multirotor",
+    ],
     status: "research",
     links: {
       paper: "https://doi.org/10.31224/8263",
@@ -89,22 +100,34 @@ export const coreProjects: Project[] = [
   },
   {
     slug: "drone-crash-monte-carlo",
-    title: "Rigid-Body Simulation-Based Probabilistic Analysis of Drone Crash Impact Points and Its Embedded System Application",
+    image: "/research/ddf-first-page.png",
+    title:
+      "Rigid-Body Simulation-Based Probabilistic Analysis of Drone Crash Impact Points and Its Embedded System Application",
     summary:
-      "Rigid-body simulation-based probabilistic analysis of drone crash impact points, implemented as a Monte Carlo simulator in C99, with an embedded systems application layer.",
+      "Probabilistic drone crash analysis using a C# / .NET rigid-body simulator and a C99 lookup-table library for embedded prediction.",
     role: "Individual Research",
-    tags: ["C99", "Monte Carlo Simulation", "Rigid-Body Dynamics", "Embedded Systems"],
-    status: "under-review",
-    links: { github: "https://github.com/lmwmason/Drone-Drop-Finder" },
+    tags: [
+      "C99",
+      "C# / .NET",
+      "Monte Carlo Simulation",
+      "Rigid-Body Dynamics",
+      "Embedded Systems",
+    ],
+    status: "report",
+    links: {
+      github: "https://github.com/lmwmason/DDF",
+      paper: "https://iesbj.vercel.app/papers/cmpvf9zjc000004jzv6x5qcgm",
+    },
     icon: FileText,
   },
   {
-    slug: "extreme-fc",
-    title: "Extreme-FC",
+    slug: "extreme-environment-drone-firmware",
+    title: "Extreme Environment Drone Firmware",
+    image: "/projects/extreme-fc-flight.jpg",
     summary:
-      "A flight controller and drone platform engineered for reliable operation under extreme environmental conditions.",
+      "STM32-based drone firmware developed for extreme-environment research experiments, including embedded sensing and experiment integration.",
     role: "Individual Project",
-    tags: ["Flight Controller", "STM32", "Embedded Systems"],
+    tags: ["Drone Firmware", "STM32", "C", "Embedded Systems"],
     status: "in-progress",
     icon: Rocket,
   },
@@ -112,31 +135,47 @@ export const coreProjects: Project[] = [
     slug: "samara-autorotation",
     title: "Samara Autorotation Descent Research",
     summary:
-      "Study of samara-inspired autorotation for controlled, power-free descent, exploring passive stabilization strategies for small flight vehicles.",
+      "Samara-inspired emergency descent with asymmetric blade pitch, cyclic flap guidance, a C/Python simulator, and an STM32 control-circuit design.",
     role: "Individual Research",
-    tags: ["Autorotation", "Bio-inspired Design", "Aerodynamics"],
-    status: "research",
-    links: { paper: "https://iesbj.vercel.app/papers/cmq0b42mi000004lbe30trqxb" },
+    tags: ["Autorotation", "C / Python", "Cyclic Control", "STM32", "SolidWorks"],
+    status: "report",
+    links: {
+      paper: "https://iesbj.vercel.app/papers/cmq0b42mi000004lbe30trqxb",
+    },
     icon: Feather,
   },
   {
-    slug: "pixhawk-docking-station",
-    title: "Pixhawk Auto Docking Station",
-    summary:
-      "An automated docking station concept for Pixhawk-based drones, enabling autonomous landing, charging, and redeployment.",
-    role: "Individual Project",
-    tags: ["Pixhawk", "Autonomous Docking", "Drone Infrastructure"],
-    status: "planning",
-    icon: Magnet,
+    slug: "imu-integration",
+    title: "IMU Integration & Accumulated Error",
+    summary: "C quadrotor simulation comparing Euler, trapezoidal, and Simpson integration under an MPU6050-inspired noise model, with Python Monte Carlo analysis.",
+    role: "Individual Research",
+    tags: ["C", "Python", "IMU", "Numerical Methods", "Monte Carlo"],
+    status: "report",
+    image: "/research/imu-first-page.png",
+    links: {github: "https://github.com/lmwmason/IMU-Simulator", paper: "https://github.com/lmwmason/IMU-Simulator/blob/8c54c1a09023d8dbb9f37901d77fd3ef3752b393/docs/Report_EN.pdf"},
+    icon: Wind,
+  },
+  {
+    slug: "lipo-thermal-guard",
+    title: "FPV LiPo Thermal Runaway Guard",
+    summary: "Battery-state estimation and adaptive output-limiting research using a 1RC equivalent circuit, five-state EKF, Arrhenius model, NASA discharge data, and an FPV simulator.",
+    role: "Individual Research",
+    tags: ["C11", "Python", "EKF", "Battery Modeling", "Simulation"],
+    status: "report",
+    image: "/research/thermal-first-page.png",
+    links: {github: "https://github.com/lmwmason/FPV-LiPo-Thermal-Runaway-Guard", paper: "https://github.com/lmwmason/FPV-LiPo-Thermal-Runaway-Guard/blob/7e56aae2a2ebd159286890073b2f1e25665321a5/docs/Report_EN.pdf"},
+    icon: Rocket,
   },
   {
     slug: "cansat",
-    title: "CanSat (ELRS + LoRa TDMA)",
+    title: "CanSat — PCB & Firmware",
+    image: "/projects/cansat-parent-pcb.png",
     summary:
-      "A CanSat platform using ExpressLRS and LoRa TDMA scheduling for redundant, low-latency telemetry links.",
-    role: "Individual Project",
-    tags: ["CanSat", "ELRS", "LoRa", "TDMA"],
-    status: "early-stage",
+      "PCB and firmware development for a two-tier CanSat system, including STM32 mother-unit control and ATmega328 child-unit firmware.",
+    role: "Team Project — PCB & Firmware",
+    tags: ["CanSat", "KiCad", "STM32", "C", "C++", "CRSF"],
+    links: { github: "https://github.com/lmwmason/CanSat-childish" },
+    status: "in-progress",
     icon: Satellite,
   },
   {
@@ -195,7 +234,7 @@ export const ventures: Project[] = [
     slug: "buildit",
     title: "BuildIt",
     summary:
-      "An educational platform that fixes the code-review skill gap from AI-assisted (\"vibe\") coding, teaching top-down from real code to review fundamentals.",
+      'An educational platform that fixes the code-review skill gap from AI-assisted ("vibe") coding, teaching top-down from real code to review fundamentals.',
     role: "Founder",
     tags: ["EdTech", "Web Platform", "Code Review"],
     status: "in-progress",
@@ -214,7 +253,7 @@ export const writing: Project[] = [
     slug: "register-level-mcu-development",
     title: "레지스터부터 시작하는 MCU 개발",
     summary:
-      "A Korean-language book on register-level MCU development, covering memory maps and GPIO through clocks and interrupts.",
+      "A book on register-level MCU development, covering memory maps and GPIO through clocks and interrupts.",
     role: "Author — 이무원",
     tags: ["MCU", "Embedded Systems", "Technical Writing"],
     status: "completed",
@@ -236,7 +275,7 @@ export const writing: Project[] = [
     slug: "iesbj",
     title: "IESBJ",
     summary:
-      "A student-run technical journal that I built and operate, publishing engineering and science writing by students.",
+      "An open-access publishing platform for embedded systems, hardware design, and low-level software research, built and operated by just_grassy.",
     role: "Founder & Operator",
     tags: ["Technical Journal", "Community", "Publishing"],
     status: "completed",
@@ -248,6 +287,23 @@ export const writing: Project[] = [
 /** Every project here is a team collaboration, grouped together for that reason. */
 export const teamProjects: Project[] = [
   {
+    slug: "borderless",
+    title: "Borderless",
+    summary:
+      "A hackathon prototype bringing market-entry research, scenario comparison, bilingual workflows, and expert collaboration into a workspace for Korean startups exploring international expansion.",
+    role: "Team Project — Hackathon",
+    tags: ["Hackathon", "AI", "Product Development", "Bilingual Workflows"],
+    status: "completed",
+    statusNote:
+      "Working hackathon prototype; further improvement remains. Included as an additional project, outside the main research focus.",
+    links: {
+      press:
+        "https://www.linkedin.com/feed/update/urn:li:activity:7522323885586046977/",
+      demo: "https://lnkd.in/gRrca2D5",
+    },
+    icon: Code2,
+  },
+  {
     slug: "delibot",
     title: "Delibot",
     summary:
@@ -256,7 +312,7 @@ export const teamProjects: Project[] = [
     tags: ["STM32", "Raspberry Pi", "BNO080 IMU", "Robotics", "nucode"],
     status: "in-progress",
     links: { github: "https://github.com/delibot-lab" },
-    image: "/DeliBot-Lab.png",
+    image: "/projects/delibot-controller.jpg",
     icon: Bot,
   },
   {
@@ -271,6 +327,7 @@ export const teamProjects: Project[] = [
   },
   {
     slug: "cbgpu",
+    image: "/projects/cbgpu-home.png",
     title: "cbgpu",
     summary:
       "An all-in-one school life platform — GPU rental and server deployment alongside class timetables, self-study room applications, meal menus, discussion boards, study groups, and voting, all in one place.",
@@ -284,16 +341,27 @@ export const teamProjects: Project[] = [
 ];
 
 /** All linkable project cards, used to cross-reference by shared tag or slug. */
-export const allProjects: Project[] = [...coreProjects, ...ventures, ...writing, ...teamProjects];
+export const allProjects: Project[] = [
+  ...coreProjects,
+  ...ventures,
+  ...writing,
+  ...teamProjects,
+];
 
 /**
  * Finds a project sharing an exact (case-insensitive) tag — used to link
  * tech-stack items and other project cards' own tags to each other.
  * Excludes `excludeSlug` so a project never links to itself.
  */
-export function findProjectByTag(tag: string, excludeSlug?: string): Project | undefined {
+export function findProjectByTag(
+  tag: string,
+  excludeSlug?: string,
+): Project | undefined {
   const lower = tag.toLowerCase();
-  return allProjects.find((p) => p.slug !== excludeSlug && p.tags.some((t) => t.toLowerCase() === lower));
+  return allProjects.find(
+    (p) =>
+      p.slug !== excludeSlug && p.tags.some((t) => t.toLowerCase() === lower),
+  );
 }
 
 export function findProjectBySlug(slug: string): Project | undefined {
@@ -415,6 +483,7 @@ export const techStack: TechCategory[] = [
       { name: "CUDA", icon: CircuitBoard },
       { name: "JupyterHub", icon: SiJupyter },
       { name: "Claude Code", icon: SiClaudecode },
+      { name: "Codex CLI", icon: TerminalSquare },
       { name: "MATLAB & Simulink", icon: Sigma },
     ],
   },
