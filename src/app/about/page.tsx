@@ -143,7 +143,7 @@ export default function About() {
           LinkedIn
         </ArrowLink>
         <ArrowLink href="https://velog.io/@lmwmason/">Velog</ArrowLink>
-        <ArrowLink href="https://www.youtube.com/@grassy-person">
+        <ArrowLink href="https://www.youtube.com/@GrassFPV-drone">
           YouTube
         </ArrowLink>
         <Link href="mailto:lmw.hpc@gmail.com" className="text-link">
