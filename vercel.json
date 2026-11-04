@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://just-grassy.vercel.app/$1",
+      "permanent": true
+    }
+  ]
+}
