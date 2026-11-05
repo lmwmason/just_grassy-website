@@ -59,7 +59,7 @@ export const config = {
   developer: { fullName: "Muwon Lee", name: "just_grassy" },
   social: { location: "South Korea" },
   contact: {
-    email: "lmw.hpc@gmail.com",
+    email: "contact@just-grassy.com",
     github: "https://github.com/lmwmason",
     linkedin: "https://www.linkedin.com/in/lee-muwon/",
     velog: "https://velog.io/@lmwmason/",

@@ -136,9 +136,9 @@ export function PFooter({
           or a good conversation.
         </p>
       </div>
-      <a className="p-footer-title" href="mailto:lmw.hpc@gmail.com">
+      <a className="p-footer-title" href="mailto:contact@just-grassy.com">
         {practical ? (
-          "lmw.hpc@gmail.com"
+          "contact@just-grassy.com"
         ) : (
           <>
             Let’s make
@@ -154,7 +154,7 @@ export function PFooter({
           <a href="https://github.com/lmwmason">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/lee-muwon/">LinkedIn ↗</a>
           <a href="https://velog.io/@lmwmason/">Velog ↗</a>
-          <a href="mailto:lmw.hpc@gmail.com">Email ↗</a>
+          <a href="mailto:contact@just-grassy.com">Email ↗</a>
         </div>
         <span className="p-mono">INDEPENDENT RESEARCH & ENGINEERING</span>
       </div>

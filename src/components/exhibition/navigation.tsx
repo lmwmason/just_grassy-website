@@ -38,7 +38,7 @@ export function Navigation() {
           <img src="/identity/github-profile.png" width="30" height="30" alt="" />
           <span className="brand-handle">just_grassy<span>.</span></span>
         </Link>
-        <a className="inner-nav-email" href="mailto:lmw.hpc@gmail.com">lmw.hpc@gmail.com</a>
+        <a className="inner-nav-email" href="mailto:contact@just-grassy.com">contact@just-grassy.com</a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {items.map(([href, label]) => (
             <Link
@@ -99,8 +99,8 @@ export function Navigation() {
             </Link>
           ))}
         </nav>
-        <a className="text-link" href="mailto:lmw.hpc@gmail.com">
-          lmw.hpc@gmail.com ↗
+        <a className="text-link" href="mailto:contact@just-grassy.com">
+          contact@just-grassy.com ↗
         </a>
       </dialog>
     </>

@@ -202,7 +202,7 @@ export function PortfolioIntroduction() {
         <div>
           <PLink href="/about">About & background</PLink>
           <PLink href="https://github.com/lmwmason">GitHub</PLink>
-          <PLink href="mailto:lmw.hpc@gmail.com">Contact</PLink>
+          <PLink href="mailto:contact@just-grassy.com">Contact</PLink>
         </div>
       </div>
     </section>

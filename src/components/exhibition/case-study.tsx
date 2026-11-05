@@ -254,7 +254,7 @@ export function CaseStudy({
               <h2>{ges ? "Original publications" : "Project resources"}</h2>
               <div className="resource-links">
                 {resources.length === 0 && (
-                  <ArrowLink href="mailto:lmw.hpc@gmail.com">
+                  <ArrowLink href="mailto:contact@just-grassy.com">
                     Ask about this project
                   </ArrowLink>
                 )}

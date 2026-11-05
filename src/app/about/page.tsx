@@ -135,8 +135,8 @@ export default function About() {
         <ArrowLink href="https://www.youtube.com/@GrassFPV-drone">
           YouTube
         </ArrowLink>
-        <Link href="mailto:lmw.hpc@gmail.com" className="text-link">
-          lmw.hpc@gmail.com ↗
+        <Link href="mailto:contact@just-grassy.com" className="text-link">
+          contact@just-grassy.com ↗
         </Link>
       </div>
     </main>

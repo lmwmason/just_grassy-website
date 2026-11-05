@@ -45,7 +45,7 @@ export function Footer() {
         <Link href="/about">MUWON LEE</Link>
       </div>
       <div className="inner-footer-columns">
-        <div><p>Email</p><a href="mailto:lmw.hpc@gmail.com">lmw.hpc@gmail.com</a><p>Location</p><span>South Korea</span></div>
+        <div><p>Email</p><a href="mailto:contact@just-grassy.com">contact@just-grassy.com</a><p>Location</p><span>South Korea</span></div>
         <div className="inner-socials"><p>Social</p>{socials.map(([label,href])=><a key={label} href={href}>{label}<span aria-hidden="true">↗</span></a>)}</div>
         <div><p>Research & engineering<br />by <Link href="/about">Muwon Lee</Link></p><span>© {new Date().getFullYear()}</span><nav aria-label="Explore"><Link href="/research">Research</Link><Link href="/engineering">Engineering</Link><Link href="/writing">Writing</Link><Link href="/about">About</Link></nav></div>
       </div>

@@ -59,7 +59,7 @@ export function PMenu({ inPage = false }: { inPage?: boolean }) {
             </Link>
           ))}
         </nav>
-        <a href="mailto:lmw.hpc@gmail.com">lmw.hpc@gmail.com ↗</a>
+        <a href="mailto:contact@just-grassy.com">contact@just-grassy.com ↗</a>
         <p>
           Independent researcher.
           <br />
@@ -179,11 +179,11 @@ export function CopyEmail() {
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {
-      await navigator.clipboard.writeText("lmw.hpc@gmail.com");
+      await navigator.clipboard.writeText("contact@just-grassy.com");
       setCopied(true);
     } catch {
       setCopied(false);
-      location.href = "mailto:lmw.hpc@gmail.com";
+      location.href = "mailto:contact@just-grassy.com";
     }
   }
   return (
