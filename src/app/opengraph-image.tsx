@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-export const alt = "just_grassy — Built to understand. Engineered to work.";
+export const alt = "Muwon Lee | just_grassy — Research & Engineering";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default function Image() {
@@ -23,8 +23,8 @@ export default function Image() {
           fontSize: 24,
         }}
       >
-        <span>just_grassy.</span>
-        <span style={{ color: "#c2f078", fontSize: 18 }}>
+        <span>Muwon Lee / just_grassy.</span>
+        <span style={{ color: "#ffb6c4", fontSize: 18 }}>
           RESEARCH / ENGINEERING
         </span>
       </div>

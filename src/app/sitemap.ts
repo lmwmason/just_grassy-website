@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site";
 import {
   researchProjects,
   engineeringProjects,
@@ -17,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       projectPath,
     ),
   ].map((path) => ({
-    url: `https://just-grassy.vercel.app${path}`,
+    url: `${siteUrl}${path}`,
     changeFrequency: "monthly",
     priority: path ? 0.7 : 1,
   }));

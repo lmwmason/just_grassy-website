@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl, siteTitle, siteDescription } from "@/lib/site";
 import { Inter, Space_Grotesk, IBM_Plex_Mono, Geist } from "next/font/google";
 import "./globals.css";
 import "@/components/reference/inner-pages.css";
@@ -29,36 +30,36 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://just-grassy.vercel.app";
-
-const description =
-  "Portfolio of just_grassy, a student at Chungbuk Science High School researching ground-effect stabilization, drone crash impact analysis, embedded flight systems, and robotics.";
-
 export const metadata: Metadata = {
   title: {
-    default: "just_grassy — Research & Engineering",
-    template: "%s · just_grassy",
+    default: siteTitle,
+    template: "%s | Muwon Lee",
   },
-  description,
+  description: siteDescription,
   keywords: [
+    "Muwon Lee",
+    "이무원",
+    "lmwmason",
     "ground effect stabilizer",
     "GES",
     "drone crash impact analysis",
     "embedded systems",
-    "flight controller",
+    "drone firmware",
     "autonomous robotics",
     "STM32",
     "Chungbuk Science High School",
     "just_grassy",
     "portfolio",
   ],
+  authors: [{ name: "Muwon Lee", url: `${siteUrl}/about` }],
+  creator: "Muwon Lee",
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "just_grassy | Embedded Systems & Flight Tech",
-    description,
+    title: siteTitle,
+    description: siteDescription,
     url: siteUrl,
     siteName: "just_grassy",
     images: [
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "just_grassy — Built to understand. Engineered to work.",
+        alt: "Muwon Lee — Research & Engineering",
       },
     ],
     locale: "en_US",
@@ -74,8 +75,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "just_grassy | Embedded Systems & Flight Tech",
-    description,
+    title: siteTitle,
+    description: siteDescription,
     images: ["/opengraph-image"],
   },
   robots: {

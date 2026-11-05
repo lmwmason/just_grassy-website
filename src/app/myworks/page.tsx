@@ -1,12 +1,10 @@
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { projects } from "@/components/reference/config";
 import { ProjectArtifact } from "@/components/reference/home";
 import "@/components/reference/myworks-original.css";
 
-export const metadata = {
-  title: "All Works",
-  alternates: { canonical: "/myworks" },
-};
+export const metadata = pageMetadata("All Works", "Projects, research, and technical publications by Muwon Lee (just_grassy).", "/myworks");
 
 export default function AllWorks() {
   return (

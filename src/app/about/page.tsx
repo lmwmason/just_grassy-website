@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, person, siteUrl, serializeJsonLd } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, ArrowLink } from "@/components/exhibition/shared";
@@ -8,34 +9,22 @@ import {
   techStack,
 } from "@/data/portfolio";
 import { ExpandFigure } from "@/components/exhibition/reading-tools";
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Muwon Lee, just_grassy: independent research, embedded systems, flight dynamics, and technical publishing.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMetadata('About', 'Muwon Lee, just_grassy: independent research, embedded systems, flight dynamics, and technical publishing.', "/about");
 export default function About() {
   const json = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Muwon Lee",
-    alternateName: "just_grassy",
-    url: "https://just-grassy.vercel.app/about",
-    sameAs: [
-      "https://github.com/lmwmason",
-      "https://orcid.org/0009-0007-9707-6384",
-      "https://scholar.google.com/citations?user=kRgGfhIAAAAJ&hl=ko",
-      "https://www.linkedin.com/in/lee-muwon/",
-      "https://velog.io/@lmwmason/",
-    ],
-    knowsAbout: ["Embedded systems", "Flight dynamics", "Technical writing"],
+    "@type": "ProfilePage",
+    "@id": `${siteUrl}/about#profile`,
+    url: `${siteUrl}/about`,
+    name: "About Muwon Lee | just_grassy",
+    mainEntity: person,
   };
   return (
     <main id="main" className="wrap about-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(json).replace(/</g, "\u003c"),
+          __html: serializeJsonLd(json),
         }}
       />
       <div className="page-intro">

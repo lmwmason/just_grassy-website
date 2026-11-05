@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { engineeringProjects, displayTitle } from "@/lib/projects";
 import { CaseStudy } from "@/components/exhibition/case-study";
@@ -14,16 +15,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = engineeringProjects.find((x) => x.slug === slug);
   if (!p) return {};
-  return {
-    title: displayTitle(p),
-    description: p.summary,
-    alternates: { canonical: `/engineering/${slug}` },
-    openGraph: {
-      title: displayTitle(p),
-      description: p.summary,
-      url: `/engineering/${slug}`,
-    },
-  };
+  return pageMetadata(displayTitle(p), p.summary, `/engineering/${slug}`);
 }
 export default async function Page({
   params,

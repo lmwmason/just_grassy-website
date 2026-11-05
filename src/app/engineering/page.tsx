@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { ProjectIndex } from "@/components/exhibition/project-index";
 import { engineeringProjects } from "@/lib/projects";
-export const metadata: Metadata = {
-  title: "Engineering",
-  description:
-    "Embedded hardware, flight systems, collaborative platforms, and the decisions that connect them.",
-  alternates: { canonical: "/engineering" },
-};
+export const metadata: Metadata = pageMetadata('Engineering', 'Embedded hardware, flight systems, collaborative platforms, and the decisions that connect them.', "/engineering");
 export default function Page() {
   return (
     <ProjectIndex

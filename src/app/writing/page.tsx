@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { ProjectIndex } from "@/components/exhibition/project-index";
 import { writingProjects } from "@/lib/projects";
-export const metadata: Metadata = {
-  title: "Writing",
-  description:
-    "Books, low-level development notes, and a student publishing community. Making the details easier to understand.",
-  alternates: { canonical: "/writing" },
-};
+export const metadata: Metadata = pageMetadata('Writing', 'Books, low-level development notes, and a student publishing community. Making the details easier to understand.', "/writing");
 export default function Page() {
   return (
     <ProjectIndex
