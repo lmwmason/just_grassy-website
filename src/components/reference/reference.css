@@ -630,3 +630,57 @@ body:has(.reference-portfolio) {
 
 .reference-portfolio .contact-box h2 {line-height:1.18;}
 .reference-portfolio .contact-box h5 {margin-top:5px;line-height:1.2;align-items:center;}
+
+/* Keep CSS centering independent of the scene's scroll translation. */
+.reference-portfolio .character-model {
+  left:0;
+  right:0;
+  margin-inline:auto;
+  transform:none;
+}
+.reference-portfolio[data-scene-layout="compact"] .reference-loader {display:none;}
+@media(min-width:769px) {
+  .reference-portfolio[data-scene-layout="compact"] {position:relative;}
+  .reference-portfolio[data-scene-layout="compact"] .landing-section,
+  .reference-portfolio[data-scene-layout="compact"] .landing-container {
+    height:100svh;min-height:700px;
+  }
+  .reference-portfolio[data-scene-layout="compact"] .character-container {
+    position:absolute;inset:0 0 auto;height:max(700px,100svh);pointer-events:none;
+  }
+  .reference-portfolio[data-scene-layout="compact"] .character-model {
+    position:absolute;top:25%;bottom:auto;width:100%;height:56%;max-height:none;
+    left:0;right:0;transform:none;
+  }
+  .reference-portfolio[data-scene-layout="compact"] .character-model::before,
+  .reference-portfolio[data-scene-layout="compact"] .character-model::after,
+  .reference-portfolio[data-scene-layout="compact"] .character-hover {display:none;}
+  .reference-portfolio[data-scene-layout="compact"] .landing-intro {
+    top:100px;left:0;right:0;width:100%;transform:none;text-align:center;
+  }
+  .reference-portfolio[data-scene-layout="compact"] .landing-intro h1 {
+    white-space:normal;font-size:42px;line-height:1.1;
+  }
+  .reference-portfolio[data-scene-layout="compact"] .landing-intro h2 {font-size:22px;}
+  .reference-portfolio[data-scene-layout="compact"] .personal-signature {margin-top:12px;}
+  .reference-portfolio[data-scene-layout="compact"] .landing-info {
+    top:auto;bottom:38px;left:0;right:0;width:100%;transform:none;text-align:center;
+  }
+  .reference-portfolio[data-scene-layout="compact"] .landing-info h3 {display:none;}
+  .reference-portfolio[data-scene-layout="compact"] .landing-info h2 {
+    width:100%;margin:6px 0 0;font-size:clamp(28px,3.3vw,40px);line-height:1.12;
+  }
+  .reference-portfolio[data-scene-layout="compact"] .landing-h2-info {display:block!important;}
+  .reference-portfolio[data-scene-layout="compact"] .landing-info-h2::after {display:none;}
+  .reference-portfolio[data-scene-layout="compact"] .mobile-photo {display:none;}
+  .reference-portfolio[data-scene-layout="compact"] .about-section {
+    height:auto;min-height:0;justify-content:center;padding-block:70px;
+  }
+  .reference-portfolio[data-scene-layout="compact"] .about-me {width:720px;max-width:calc(100% - 64px);}
+  .reference-portfolio[data-scene-layout="compact"] .whatIDO {height:auto;padding-block:60px;flex-direction:column;gap:40px;}
+  .reference-portfolio[data-scene-layout="compact"] .what-box {width:min(720px,100%);height:auto;}
+  .reference-portfolio[data-scene-layout="compact"] .what-box h2 {width:auto;font-size:55px;line-height:1.05;margin:0;}
+  .reference-portfolio[data-scene-layout="compact"] .what-box-in {width:100%;margin:0;}
+  .reference-portfolio[data-scene-layout="compact"] .what-content {width:100%;height:auto;min-height:0!important;padding:24px!important;}
+  .reference-portfolio[data-scene-layout="compact"] .what-content-in {height:auto;overflow:visible;}
+}

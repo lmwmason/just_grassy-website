@@ -11,7 +11,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setCharTimeline } from "./gsap-scroll";
 import { addEngineeringWorkbench } from "./engineering-workbench";
 
-export default function Character({ onReady }: { onReady: () => void }) {
+export default function Character({ onReady, compact = false }: { onReady: () => void; compact?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const ready = useRef(onReady);
   useEffect(() => {
@@ -39,15 +39,18 @@ export default function Character({ onReady }: { onReady: () => void }) {
     element.appendChild(renderer.domElement);
     const camera = new THREE.PerspectiveCamera(14.5, 1, 0.1, 1000);
     camera.position.set(0, 13.1, 24.7);
-    camera.zoom = 1.1;
+    camera.zoom = compact ? 0.95 : 1.1;
     const resize = () => {
       const rect = element.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       renderer.setSize(rect.width, rect.height);
       camera.aspect = rect.width / rect.height;
       camera.updateProjectionMatrix();
     };
     resize();
     window.addEventListener("resize", resize);
+    const sizeObserver = new ResizeObserver(resize);
+    sizeObserver.observe(element);
     const light = new THREE.DirectionalLight(0xffcbd5, 1);
     light.position.set(-0.47, -0.32, -1);
     scene.add(light);
@@ -238,7 +241,7 @@ export default function Character({ onReady }: { onReady: () => void }) {
           mixer.update(0);
           mixer.timeScale = 0;
         }
-        if (!reduced)
+        if (!reduced && !compact)
           context.add(() => {
             setCharTimeline(model, camera);
             ScrollTrigger.create({
@@ -400,6 +403,7 @@ export default function Character({ onReady }: { onReady: () => void }) {
       context.revert();
       hoverCleanup?.();
       window.removeEventListener("resize", resize);
+      sizeObserver.disconnect();
       window.removeEventListener("mousemove", onPointer);
       mixer?.stopAllAction();
       model?.traverse((o) => {
@@ -415,7 +419,7 @@ export default function Character({ onReady }: { onReady: () => void }) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [compact]);
   return (
     <div className="character-container" aria-hidden="true">
       <div className="character-model" ref={host}>

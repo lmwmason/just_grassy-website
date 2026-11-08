@@ -16,6 +16,7 @@ import Career from "./Career";
 import WhatIDo from "./WhatIDo";
 import HoverLinks from "./HoverLinks";
 import { setAllTimeline } from "./gsap-scroll";
+import { CHARACTER_MEDIA, FULL_SCENE_MEDIA } from "./responsive";
 import "./original.css";
 import "./reference.css";
 
@@ -121,24 +122,29 @@ export default function ReferenceHome() {
   const root = useRef<HTMLElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const [desktop, setDesktop] = useState(false);
+  const [fullScene, setFullScene] = useState(false);
   const [loading, setLoading] = useState(false);
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
   useEffect(() => {
-    const media = matchMedia("(min-width: 1025px)");
+    const media = matchMedia(CHARACTER_MEDIA);
+    const full = matchMedia(FULL_SCENE_MEDIA);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
       setDesktop(media.matches);
+      setFullScene(full.matches);
       setReduced(motion.matches);
     };
     update();
-    setLoading(media.matches && !motion.matches);
+    setLoading(full.matches && !motion.matches);
     media.addEventListener("change", update);
+    full.addEventListener("change", update);
     motion.addEventListener("change", update);
     const timeout = window.setTimeout(() => setReady(true), 7000);
     return () => {
       media.removeEventListener("change", update);
+      full.removeEventListener("change", update);
       motion.removeEventListener("change", update);
       clearTimeout(timeout);
     };
@@ -206,7 +212,7 @@ export default function ReferenceHome() {
     );
     let lenis: Lenis | undefined;
     if (
-      innerWidth > 1024 &&
+      matchMedia(FULL_SCENE_MEDIA).matches &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       lenis = new Lenis({
@@ -265,7 +271,7 @@ export default function ReferenceHome() {
     return()=>context.revert();
   }, [loading, reduced]);
   return (
-    <main ref={root} id="main" className="reference-portfolio">
+    <main ref={root} id="main" className="reference-portfolio" data-scene-layout={fullScene ? "full" : "compact"}>
       <div className="cursor-main" ref={cursor} aria-hidden="true" />
       <header className="header">
         <Link href="/" className="navbar-title" aria-label="just_grassy home">
@@ -324,7 +330,7 @@ export default function ReferenceHome() {
           PROFILE <MdDescription />
         </Link>
       </div>
-      {desktop && <Character onReady={onReady} />}
+      {desktop && <Character key={fullScene ? "full" : "compact"} compact={!fullScene} onReady={onReady} />}
       {loading && (
         <div
           className={`reference-loader ${ready ? "is-complete" : ""}`}
