@@ -18,6 +18,7 @@ import {
 } from "./reading-tools";
 
 import { GesPaperFigure, GesResults } from "./ges-paper";
+import { person, siteUrl, serializeJsonLd } from "@/lib/site";
 import { DdfReportFigure, DdfResults } from "./ddf-report";
 import { hasResearchDocument, ResearchDocument, ResearchEvidence, ResearchSourceLinks, ResearchCode } from "./research-evidence";
 function anchor(title: string) {
@@ -123,6 +124,8 @@ export function CaseStudy({
   const resources = Object.entries({
     ...p.links,
     ...(ddf ? {
+      originalReport: "https://iesbj.vercel.app/papers/cmpvf9zjc000004jzv6x5qcgm",
+      preprintPdf: "https://engrxiv.org/preprint/download/8747/14179",
       manuscript: "https://iavzrkczhiorayhvrizv.supabase.co/storage/v1/object/public/papers/cmpvf9zjc000004jzv6x5qcgm_en_1780331281176.pdf",
       koreanReport: "https://iavzrkczhiorayhvrizv.supabase.co/storage/v1/object/public/papers/cmpvf9zjc000004jzv6x5qcgm_ko_1780331281176.pdf",
     } : {}),
@@ -137,6 +140,20 @@ export function CaseStudy({
   );
   return (
     <main id="main" className="case-page">
+      {ddf && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "@id": "https://doi.org/10.31224/8747",
+        headline: p.title,
+        author: person,
+        datePublished: "2026-11-08",
+        creativeWorkStatus: "Preprint",
+        url: "https://engrxiv.org/preprint/view/8747",
+        sameAs: "https://doi.org/10.31224/8747",
+        mainEntityOfPage: `${siteUrl}/research/drone-crash-monte-carlo`,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        identifier: { "@type": "PropertyValue", propertyID: "DOI", value: "10.31224/8747" },
+      }) }} />}
       <ReadingProgress />
       <div className="wrap">
         <Link href="/myworks" className="back-link mono">
@@ -145,12 +162,13 @@ export function CaseStudy({
         <header className={`case-header ${ges || ddf || hasResearchDocument(p.slug) ? "case-header-paper" : ""}`}>
           <div className="case-heading-copy">
           <Eyebrow>
-            {p.status === "report" ? "RESEARCH / REPORT" : ges ? "RESEARCH / PREPRINT" : `${category.toUpperCase()} / ${statusLabel[p.status] || p.status}`}
+            {p.status === "report" ? "RESEARCH / REPORT" : ges || ddf ? "RESEARCH / PREPRINT" : `${category.toUpperCase()} / ${statusLabel[p.status] || p.status}`}
           </Eyebrow>
           <h1 lang={book ? "ko" : undefined}>{ges ? "GES — Ground Effect Stabilizer" : displayTitle(p)}</h1>
           <p>{p.summary}</p>
           <div className="case-meta">
             <span>{p.role}</span>
+            {ddf && <span>EngrXiv · 8 November 2026 · DOI 10.31224/8747</span>}
             <span>{p.tags.join(" / ")}</span>
           </div>
           </div>
@@ -267,8 +285,10 @@ export function CaseStudy({
                         koreanReport: "Read the original Korean report (PDF)",
                         paper: ges
                           ? "Read the preprint"
-                          : ddf ? "Read the DDF report on IESBJ" : "Read original research",
-                        preprint: "Research Square",
+                          : ddf ? "Preprint DOI: 10.31224/8747" : "Read original research",
+                        preprint: ddf ? "Read the EngrXiv preprint" : "Research Square",
+                        preprintPdf: "Download the EngrXiv preprint (PDF)",
+                        originalReport: "Original DDF report on IESBJ",
                         demo: "Project demo",
                         live: "Live project",
                         book: "Preview & purchase on BOOKK",
@@ -285,7 +305,7 @@ export function CaseStudy({
               <p className="source-note">
                 {ges
                   ? "Source: Muwon Lee, GES, Research Square v1 · DOI 10.21203/rs.3.rs-10822671/v1 · CC BY 4.0. Figures reproduced from the original manuscript."
-                  : ddf ? "Source: Muwon Lee, DDF report on IESBJ, Sections 3–7 and Tables 1–4; public DDF repository. Simulation results are distinct from physical validation." : hasResearchDocument(p.slug) ? "Content checked against the original report and linked implementation where available. Reported simulation or dataset results are distinct from physical validation." : "Content follows the existing portfolio" +
+                  : ddf ? "Muwon Lee, EngrXiv preprint v1, posted 8 November 2026 · DOI 10.31224/8747 · CC BY 4.0. The numerical tables shown here are transcribed from the original IESBJ report; implementation details are checked against the public DDF repository. Simulation results are distinct from physical validation." : hasResearchDocument(p.slug) ? "Content checked against the original report and linked implementation where available. Reported simulation or dataset results are distinct from physical validation." : "Content follows the existing portfolio" +
                     (p.slug === "borderless"
                       ? " and the author’s linked public project post"
                       : "") +

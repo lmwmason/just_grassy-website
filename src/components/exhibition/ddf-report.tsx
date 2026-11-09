@@ -3,8 +3,8 @@ import { ExpandFigure } from "./reading-tools";
 
 export function DdfReportFigure({page}:{page:"first"|"results"}) {
   const first = page === "first";
-  return <ExpandFigure label={first ? "Original DDF report, first page" : "Original DDF report, page 3: simulation parameters, results, convergence and C library"}>
-    <Image src={first ? "/research/ddf-first-page.png" : "/research/ddf-results-page.png"} alt={first ? "First page of Muwon Lee’s DDF report published on IESBJ" : "Uncropped page 3 of the DDF report containing the original result tables and embedded-library description"} width={first ? 1132 : 1273} height={first ? 1600 : 1800} sizes={first ? "(max-width:760px) 80vw, 340px" : "(max-width:760px) 90vw, 700px"} priority={first} />
+  return <ExpandFigure label={first ? "DDF EngrXiv preprint v1, first page" : "Original DDF report, page 3: simulation parameters, results, convergence and C library"}>
+    <Image src={first ? "/research/ddf-engrxiv-first-page.png" : "/research/ddf-results-page.png"} alt={first ? "First page of Muwon Lee’s DDF EngrXiv preprint, DOI 10.31224/8747" : "Uncropped page 3 of the DDF report containing the original result tables and embedded-library description"} width={first ? 1132 : 1273} height={first ? 1600 : 1800} sizes={first ? "(max-width:760px) 80vw, 340px" : "(max-width:760px) 90vw, 700px"} priority={first} />
   </ExpandFigure>;
 }
 export function DdfResults() {

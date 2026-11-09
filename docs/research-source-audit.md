@@ -33,3 +33,14 @@ The extreme-environment firmware project is titled **Extreme Environment Drone F
 User-supplied swatch sampled as RGB(255,182,196), **#FFB6C4**. Accent colors and 3D signal lighting follow this palette; original report/photo pixels are unchanged. Portrait desaturation filters removed; the concept image uses rounded corners. Homepage About Me is divided into three paragraphs.
 
 Robot: larger seated body with proportionate head, hip placement measured against the original seat, endpoint nodes resolved correctly, typing hand geometry kept separate from the imported oversized hand skin, and authored transforms reset before each animation update. The hero neutral pose was visually checked after scrolling back from the typing scene.
+
+## DDF EngrXiv preprint update — 2026-11-09
+
+Verified the public EngrXiv landing-page citation metadata and downloaded v1 PDF:
+- Landing page: https://engrxiv.org/preprint/view/8747
+- DOI: https://doi.org/10.31224/8747
+- PDF: https://engrxiv.org/preprint/download/8747/14179
+- Author: Muwon Lee; posted 2026-11-08; CC BY 4.0.
+- Status is a preprint, not a peer-reviewed journal publication.
+
+Replaced the DDF thumbnail/header with the uncropped first page rendered directly from this PDF. Original IESBJ report links, results-page image, and transcribed tables remain explicitly labeled as report evidence. Checked the preprint abstract against the existing 62,912-trial / 20.33 m mean / 49.02 m empirical p95 summary. No new experiments or field validation are claimed. Added DOI, citation metadata, and ScholarlyArticle structured data with preprint status.

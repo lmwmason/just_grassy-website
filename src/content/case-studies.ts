@@ -111,7 +111,7 @@ export const otherResearchSections: Record<string, Section[]> = {
       "title": "Overview",
       "body": [
         "DDF — Drone Drop Finder — turns offline crash simulations into an embedded prediction interface. The PC application estimates where an aircraft may land after total thrust loss; a C99 library interpolates the resulting distributions on the controller.",
-        "The linked four-page IESBJ report documents the model, simulation results, and embedded integration. The public DDF repository contains both reports and the implementation."
+        "The EngrXiv preprint was posted on 8 November 2026 (DOI 10.31224/8747). It describes the offline-to-embedded workflow and distinguishes empirical crash-distance percentiles from the embedded library’s normal-approximation radius. The original four-page IESBJ report and the public DDF implementation remain available as supporting resources."
       ]
     },
     {
@@ -165,13 +165,13 @@ export const otherResearchSections: Record<string, Section[]> = {
       "title": "Limitations",
       "body": [
         "Isotropic drag omits attitude-dependent aerodynamics, and total thrust loss excludes partial-motor failures. The report explicitly states that field verification through actual crash experiments was not performed.",
-        "The author-supplied field photograph is project context. It is not evidence that the simulated distances or estimated coverage have been validated in the field. Memory footprint and integration targets are reported design characteristics, not newly measured portfolio benchmarks."
+        "The preprint explicitly distinguishes simulation-based prediction from field-validated safety guarantees. Memory footprint and integration targets are reported design characteristics, not newly measured portfolio benchmarks."
       ]
     },
     {
       "title": "References and resources",
       "body": [
-        "Primary sources: the IESBJ report, Sections 3–7 and Tables 1–4; the public DDF README; library/drone_drop.h and drone_drop.c. Source links below identify the exact code revision used for this write-up."
+        "Publication: Muwon Lee, Rigid-Body Simulation-Based Probabilistic Analysis of Drone Crash Impact Points and Its Embedded System Application, EngrXiv v1, 8 November 2026, DOI 10.31224/8747. Supporting sources: the original IESBJ report, Sections 3–7 and Tables 1–4; the public DDF README; library/drone_drop.h and drone_drop.c. Source links identify the code revision used for this write-up."
       ]
     }
   ],

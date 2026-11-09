@@ -100,7 +100,7 @@ export const coreProjects: Project[] = [
   },
   {
     slug: "drone-crash-monte-carlo",
-    image: "/research/ddf-first-page.png",
+    image: "/research/ddf-engrxiv-first-page.png",
     title:
       "Rigid-Body Simulation-Based Probabilistic Analysis of Drone Crash Impact Points and Its Embedded System Application",
     summary:
@@ -113,10 +113,12 @@ export const coreProjects: Project[] = [
       "Rigid-Body Dynamics",
       "Embedded Systems",
     ],
-    status: "report",
+    status: "research",
+    statusNote: "EngrXiv preprint · 8 November 2026 · DOI 10.31224/8747",
     links: {
       github: "https://github.com/lmwmason/DDF",
-      paper: "https://iesbj.vercel.app/papers/cmpvf9zjc000004jzv6x5qcgm",
+      paper: "https://doi.org/10.31224/8747",
+      preprint: "https://engrxiv.org/preprint/view/8747",
     },
     icon: FileText,
   },

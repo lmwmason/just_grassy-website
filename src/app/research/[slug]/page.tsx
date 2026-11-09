@@ -15,7 +15,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = researchProjects.find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMetadata(displayTitle(p), p.summary, `/research/${slug}`);
+  const metadata = pageMetadata(displayTitle(p), p.summary, `/research/${slug}`);
+  if (slug === "drone-crash-monte-carlo") {
+    metadata.other = {
+      citation_title: p.title,
+      citation_author: "Muwon Lee",
+      citation_author_institution: "Chungbuk Science High School",
+      citation_publication_date: "2026/11/08",
+      citation_doi: "10.31224/8747",
+      citation_pdf_url: "https://engrxiv.org/preprint/download/8747/14179",
+    };
+  }
+  return metadata;
 }
 export default async function Page({
   params,
