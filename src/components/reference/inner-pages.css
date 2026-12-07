@@ -12,13 +12,19 @@ body:not(:has(.reference-portfolio)) {
 body:not(:has(.reference-portfolio)) :where(h1,h2,h3,h4) {font-family:var(--font-display),var(--font-korean),sans-serif;letter-spacing:-.025em;font-weight:500;}
 body:not(:has(.reference-portfolio)) .wrap {width:1300px;max-width:calc(100% - 120px);padding-left:0;padding-right:0;}
 body:not(:has(.reference-portfolio)) ::selection {background:#ffb6c4;color:#0b080c;}
-body:not(:has(.reference-portfolio)) .site-header {max-width:none;width:94%;height:96px;padding:0;margin:0 auto;border:0;background:#0b080cef;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;position:sticky;top:0;z-index:100;}
+body:not(:has(.reference-portfolio)) .site-header {max-width:none;width:94%;height:96px;padding:0;margin:0 auto;border:0;background:#0b080cef;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:clamp(16px,2vw,32px);align-items:center;position:sticky;top:0;z-index:100;}
+body:not(:has(.reference-portfolio)) .site-header .language-toggle {justify-self:end;width:max-content;}
 .site-header .wordmark img {width:30px;height:30px;border-radius:50%;}
 .inner-nav-email {justify-self:center;font-size:17px;letter-spacing:.03em;white-space:nowrap;}
 body:not(:has(.reference-portfolio)) .desktop-nav {justify-self:end;gap:clamp(28px,4.5vw,86px);}
 body:not(:has(.reference-portfolio)) .desktop-nav a {font-size:16px;font-weight:600;color:#eae5ec;}
 body:not(:has(.reference-portfolio)) .desktop-nav a:hover {color:#ffb6c4;}
 body:not(:has(.reference-portfolio)) .desktop-nav a:before {display:none;}
+@media (min-width:761px) and (max-width:1100px) {
+ body:not(:has(.reference-portfolio)) .site-header {grid-template-columns:minmax(0,1fr) auto auto;}
+ body:not(:has(.reference-portfolio)) .inner-nav-email {display:none;}
+ body:not(:has(.reference-portfolio)) .desktop-nav {gap:clamp(18px,3vw,36px);}
+}
 body:not(:has(.reference-portfolio)) .case-page {padding-top:48px;}
 .case-page .back-link {font:500 13px var(--font-geist),sans-serif;letter-spacing:.06em;color:#ffb6c4;}
 .case-page .case-header {padding:48px 0 64px;}
@@ -92,7 +98,8 @@ body:not(:has(.reference-portfolio)) .tool-list > div,body:not(:has(.reference-p
  .inner-footer-columns {gap:35px;}
 }
 @media(max-width:760px) {
- body:not(:has(.reference-portfolio)) .site-header {width:calc(100% - 40px);height:80px;display:flex;gap:20px;}
+ body:not(:has(.reference-portfolio)) .site-header {width:calc(100% - 40px);height:80px;display:flex;gap:10px;}
+ body:not(:has(.reference-portfolio)) .site-header .language-toggle {margin-left:auto;}
  .inner-nav-email {font-size:12px;margin-left:auto;}
  body:not(:has(.reference-portfolio)) .desktop-nav {display:none;}
  body:not(:has(.reference-portfolio)) .menu-toggle {display:block;font-size:13px;}
@@ -122,6 +129,7 @@ body:not(:has(.reference-portfolio)) .tool-list > div,body:not(:has(.reference-p
  body:not(:has(.reference-portfolio)) .archive-side img {max-width:100px;max-height:140px;}
  body:not(:has(.reference-portfolio)) .index-page {padding-top:40px;}
 }
+@media(max-width:520px) {body:not(:has(.reference-portfolio)) .inner-nav-email {display:none;}}
 @media(max-width:380px) {.inner-nav-email{display:none;}.menu-toggle{margin-left:auto;}}
 @media(prefers-reduced-motion:reduce) {.expandable-figure .figure-expand-button{transition:none;}}
 

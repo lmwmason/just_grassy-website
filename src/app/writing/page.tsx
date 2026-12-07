@@ -9,7 +9,7 @@ export default function Page() {
       category="WRITING"
       title="Knowledge, shared"
       description="Books, low-level development notes, and a student publishing community. Making the details easier to understand."
-      projects={writingProjects}
+      projects={writingProjects.map(p => ({ ...p, icon: undefined })) as unknown as typeof writingProjects}
     />
   );
 }

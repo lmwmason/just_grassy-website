@@ -1,18 +1,20 @@
+import { useLanguage } from "@/components/language";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { config } from "./config";
 
 export default function WhatIDo() {
+  const { language } = useLanguage();
   const [active, setActive] = useState<number | null>(null);
   const reduced = useReducedMotion();
   return (
     <section id="workbench" className="whatIDO" aria-label="Areas of work">
       <div className="what-box">
         <h2 className="title">
-          W<span className="hat-h2">HAT</span>
+          {language === "de" ? "WAS" : <>W<span className="hat-h2">HAT</span></>}
           <div>
             {" "}
-            I<span className="do-h2"> DO</span>
+            {language === "de" ? "ICH TUE" : <>I<span className="do-h2"> DO</span></>}
           </div>
         </h2>
       </div>
@@ -81,7 +83,7 @@ export default function WhatIDo() {
                     <span className="what-arrow" aria-hidden="true" />
                   </button>
                 </h3>
-                <h4>{skill.description}</h4>
+                <h4>{language === "de" ? ["Firmware, Elektronik & Flugsysteme", "Flugdynamik, Simulation & Regelung"][index] : skill.description}</h4>
                 <AnimatePresence initial={false}>
                   {active === index && (
                     <motion.div
@@ -97,8 +99,8 @@ export default function WhatIDo() {
                       }}
                       style={{ overflow: "hidden" }}
                     >
-                      <p>{skill.details}</p>
-                      <h5>Skillset & tools</h5>
+                      <p>{language === "de" ? ["Ich entwickle STM32-Firmware, entwerfe Leistungselektronik und baue Flug- und Robotersysteme.", "Ich untersuche Bodeneffekt, Drohnenabstürze und passive Autorotation und vergleiche Modelle in Simulationen."][index] : skill.details}</p>
+                      <h5>{language === "de" ? "Kenntnisse & Werkzeuge" : "Skillset & tools"}</h5>
                       <div className="what-content-flex">
                         {skill.tools.map((tool) => (
                           <span className="what-tags" key={tool}>

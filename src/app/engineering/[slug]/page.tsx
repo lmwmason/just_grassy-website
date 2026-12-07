@@ -25,5 +25,5 @@ export default async function Page({
   const { slug } = await params;
   const project = engineeringProjects.find((p) => p.slug === slug);
   if (!project) notFound();
-  return <CaseStudy project={project} category="engineering" />;
+  return <CaseStudy project={{ ...project, icon: undefined } as unknown as typeof project} category="engineering" />;
 }

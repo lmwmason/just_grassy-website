@@ -1,3 +1,5 @@
+"use client";
+import { useTranslation } from "@/components/language";
 import Image from "next/image";
 import { ExpandFigure, CopyCode } from "./reading-tools";
 
@@ -8,13 +10,16 @@ const documents: Record<string,{first:string;firstWidth:number;firstHeight:numbe
 };
 export function hasResearchDocument(slug:string) {return !!documents[slug];}
 export function ResearchDocument({slug,first=false}:{slug:string;first?:boolean}) {
+  const t = useTranslation();
  const d=documents[slug];if(!d)return null;
  return <ExpandFigure label={`${d.name}, ${first ? "first page" : "original results page"}`}><Image src={first?d.first:d.result} width={first?d.firstWidth:1273} height={first?d.firstHeight:1800} alt={`${d.name}: ${first?"original first page":"original result tables and figures, full page"}`} sizes={first?"(max-width:760px) 80vw, 340px":"(max-width:760px) 90vw, 800px"} priority={first} /></ExpandFigure>;
 }
 function DataTable({caption,head,rows}:{caption:string;head:string[];rows:string[][]}) {
- return <div className="paper-table-scroll" tabIndex={0} role="region" aria-label={caption}><table><caption>{caption}</caption><thead><tr>{head.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i}>{r.map((v,j)=>j===0?<th key={j} scope="row">{v}</th>:<td key={j}>{v}</td>)}</tr>)}</tbody></table></div>;
+  const t = useTranslation();
+ return <div className="paper-table-scroll" tabIndex={0} role="region" aria-label={caption}><table><caption>{t(caption)}</caption><thead><tr>{head.map(h=><th key={h} scope="col">{t(h)}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i}>{r.map((v,j)=>j===0?<th key={j} scope="row">{t(v)}</th>:<td key={j}>{t(v)}</td>)}</tr>)}</tbody></table></div>;
 }
 export function ResearchEvidence({slug}:{slug:string}) {
+  const t = useTranslation();
  return <>
  {slug==="samara-autorotation" && <DataTable caption="Report Table 3 · Nine simulated descents" head={["Run","Impact KE (J)","Nearest person (m)"]} rows={[["1","1.22","8.31"],["2","1.21","9.06"],["3","1.19","8.77"],["4","1.04","4.61"],["5","1.16","6.68"],["6","1.41","13.24"],["7","1.23","11.59"],["8","1.35","16.70"],["9","1.02","3.41"],["Reported mean","1.20","9.15"]]} />}
  {slug==="imu-integration" && <>
@@ -35,10 +40,12 @@ const sources:Record<string,[string,string][]>={
  "lipo-thermal-guard":[["Extended Kalman filter",BATTERY+"c/src/ekf.c"],["Reaction-rate model",BATTERY+"c/src/arrhenius.c"],["Adaptive output policy",BATTERY+"c/src/controller.c"]],
 };
 export function ResearchSourceLinks({slug}:{slug:string}) {
+  const t = useTranslation();
  const links=sources[slug];if(!links)return null;
- return <div className="research-source-files"><h3>Implementation & data</h3><p>Source files at the reviewed repository revision.</p>{links.map(([name,url])=><a className="text-link" key={url} href={url}>{name}<span aria-hidden="true">↗</span></a>)}</div>;
+ return <div className="research-source-files"><h3>{t("Implementation & data")}</h3><p>{t("Source files at the reviewed repository revision.")}</p>{links.map(([name,url])=><a className="text-link" key={url} href={url}>{t(name)}<span aria-hidden="true">↗</span></a>)}</div>;
 }
 export function ResearchCode({slug}:{slug:string}) {
+  const t = useTranslation();
  if(slug==="drone-ground-effect")return <CopyCode label="C / ACTUAL FEEDFORWARD IMPLEMENTATION" code={`double ge_ff_compensate_throttle(double throttle_raw, double factor) {
     if (!isfinite(factor) || factor <= 0.0) return NAN;
     return throttle_raw / sqrt(factor);

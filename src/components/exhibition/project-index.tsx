@@ -1,4 +1,6 @@
+"use client";
 import Image from "next/image";
+import { useTranslation } from "@/components/language";
 import { projects as projectArtifacts } from "@/components/reference/config";
 import Link from "next/link";
 import type { Project } from "@/types/content";
@@ -15,15 +17,16 @@ export function ProjectIndex({
   description: string;
   projects: Project[];
 }) {
+  const t = useTranslation();
   return (
     <main id="main" className="wrap index-page">
       <div className="page-intro">
-        <Eyebrow>{category} / THE INDEX</Eyebrow>
+        <Eyebrow>{t(category)} / {t("THE INDEX")}</Eyebrow>
         <h1>
-          {title}
+          {t(title)}
           <span className="accent">.</span>
         </h1>
-        <p>{description}</p>
+        <p>{t(description)}</p>
       </div>
       <div className="archive-list">
         {projects.map((p, i) => (
@@ -33,11 +36,11 @@ export function ProjectIndex({
             </span>
             <div className="archive-content">
               <span className="mono">
-                {p.role} · {statusLabel[p.status] || p.status}
+                {t(p.role)} · {t(statusLabel[p.status] || p.status)}
               </span>
-              <h2 lang={p.bookCover ? "ko" : undefined}>{displayTitle(p)}</h2>
-              <p>{p.summary}</p>
-              <span className="mono archive-tags">{p.tags.join(" / ")}</span>
+              <h2 lang={p.bookCover ? "ko" : undefined}>{t(displayTitle(p))}</h2>
+              <p>{t(p.summary)}</p>
+              <span className="mono archive-tags">{p.tags.map(t).join(" / ")}</span>
             </div>
             <div className="archive-side">
               {projectArtifacts.some(a => a.id === p.slug) && (
@@ -55,7 +58,7 @@ export function ProjectIndex({
         ))}
       </div>
       <p className="archive-note mono">
-        PROJECT NOTES / SCOPE, CONTRIBUTION & ORIGINAL RESOURCES.
+        {t("PROJECT NOTES / SCOPE, CONTRIBUTION & ORIGINAL RESOURCES.")}
       </p>
     </main>
   );

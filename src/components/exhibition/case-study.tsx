@@ -1,4 +1,6 @@
+"use client";
 import Image from "next/image";
+import { useTranslation } from "@/components/language";
 import Link from "next/link";
 import katex from "katex";
 import "katex/dist/katex.min.css";
@@ -31,6 +33,7 @@ export function CaseStudy({
   project: Project;
   category: string;
 }) {
+  const t = useTranslation();
   const ges = p.slug === "drone-ground-effect";
   const ddf = p.slug === "drone-crash-monte-carlo";
   const note = engineeringNotes[p.slug];
@@ -45,13 +48,13 @@ export function CaseStudy({
               title: "Project introduction",
               body: [
                 p.summary,
-                p.role + ". " + (statusLabel[p.status] || p.status) + ".",
+                t(p.role) + ". " + t(statusLabel[p.status] || p.status) + ".",
               ],
             },
             { title: "Problem", body: [note.problem] },
             { title: "Requirements", body: [note.requirements] },
             { title: "Architecture", body: [note.architecture] },
-            { title: "Hardware / software stack", body: [p.tags.join(" · ")] },
+            { title: "Hardware / software stack", body: [p.tags.map(t).join(" · ")] },
             { title: "Implementation", body: [note.implementation] },
             { title: "Technical challenges", body: [note.challenge] },
             { title: "Testing", body: [note.testing] },
@@ -96,7 +99,7 @@ export function CaseStudy({
               {
                 title: "Technical focus",
                 body: [
-                  p.tags.join(" · "),
+                  p.tags.map(t).join(" · "),
                   p.slug === "borderless"
                     ? "The public post describes AI-assisted regulatory research, a Decision Twin for comparing expansion scenarios, and Korean–English collaboration with experts."
                     : "The public record establishes these areas of work. Detailed implementation artifacts are linked where available.",
@@ -157,19 +160,19 @@ export function CaseStudy({
       <ReadingProgress />
       <div className="wrap">
         <Link href="/myworks" className="back-link mono">
-          ← ALL WORK
+          {t("← ALL WORK")}
         </Link>
         <header className={`case-header ${ges || ddf || hasResearchDocument(p.slug) ? "case-header-paper" : ""}`}>
           <div className="case-heading-copy">
           <Eyebrow>
-            {p.status === "report" ? "RESEARCH / REPORT" : ges || ddf ? "RESEARCH / PREPRINT" : `${category.toUpperCase()} / ${statusLabel[p.status] || p.status}`}
+            {p.status === "report" ? t("RESEARCH / REPORT") : ges || ddf ? t("RESEARCH / PREPRINT") : `${t(category.toUpperCase())} / ${t(statusLabel[p.status] || p.status)}`}
           </Eyebrow>
-          <h1 lang={book ? "ko" : undefined}>{ges ? "GES — Ground Effect Stabilizer" : displayTitle(p)}</h1>
-          <p>{p.summary}</p>
+          <h1 lang={book ? "ko" : undefined}>{ges ? "GES — Ground Effect Stabilizer" : t(displayTitle(p))}</h1>
+          <p>{t(p.summary)}</p>
           <div className="case-meta">
-            <span>{p.role}</span>
-            {ddf && <span>EngrXiv · 8 November 2026 · DOI 10.31224/8747</span>}
-            <span>{p.tags.join(" / ")}</span>
+            <span>{t(p.role)}</span>
+            {ddf && <span>{t("EngrXiv · 8 November 2026 · DOI 10.31224/8747")}</span>}
+            <span>{p.tags.map(t).join(" / ")}</span>
           </div>
           </div>
           {ges && <div className="case-paper-preview"><GesPaperFigure name="first-page" /></div>}
@@ -178,8 +181,8 @@ export function CaseStudy({
         </header>
         {ges ? (
           <div className="ges-opening">
-            <div><span className="eyebrow">THE RESEARCH QUESTION</span><h2>Accurate predictions.<br /><span>Better control?</span></h2></div>
-            <p>Learned models predict ground effect well offline. The closed-loop experiments tell a more demanding story: accuracy alone does not improve the controller.</p>
+            <div><span className="eyebrow">{t("THE RESEARCH QUESTION")}</span><h2>{t("Accurate predictions.")}<br /><span>{t("Better control?")}</span></h2></div>
+            <p>{t("Learned models predict ground effect well offline. The closed-loop experiments tell a more demanding story: accuracy alone does not improve the controller.")}</p>
           </div>
         ) : p.slug === "extreme-environment-drone-firmware" ? (
           <ExpandFigure label="극한상황 대응 펌웨어를 탑재한 드론의 실험 장면 · 저자 제공 사진">
@@ -218,11 +221,11 @@ export function CaseStudy({
         ) : null}
         <div className="case-layout">
           <aside className="case-toc">
-            <span className="mono">ON THIS PAGE</span>
+            <span className="mono">{t("ON THIS PAGE")}</span>
             <SectionToc
               sections={sections.map((s) => ({
                 id: anchor(s.title),
-                title: s.title,
+                title: t(s.title),
               }))}
             />
           </aside>
@@ -232,9 +235,9 @@ export function CaseStudy({
                 <span className="mono section-number">
                   {String(i + 1).padStart(2, "0")} /
                 </span>
-                <h2>{s.title}</h2>
+                <h2>{t(s.title)}</h2>
                 {s.body.map((b, j) => (
-                  <p key={j}>{b}</p>
+                  <p key={j}>{t(b)}</p>
                 ))}
                 {ges && s.title === "System architecture" && (
                   <>
@@ -256,10 +259,10 @@ export function CaseStudy({
                 {book && s.title === "From registers to peripherals" && (
                   <div className="topic-list">
                     {["Memory maps", "GPIO", "Clocks", "Interrupts"].map(
-                      (t, i) => (
-                        <span key={t}>
+                      (topic, i) => (
+                        <span key={topic}>
                           <span className="mono">0{i + 1}</span>
-                          {t}
+                          {t(topic)}
                         </span>
                       ),
                     )}
@@ -269,16 +272,16 @@ export function CaseStudy({
               </section>
             ))}
             <section id="project-resources">
-              <h2>{ges ? "Original publications" : "Project resources"}</h2>
+              <h2>{t(ges ? "Original publications" : "Project resources")}</h2>
               <div className="resource-links">
                 {resources.length === 0 && (
                   <ArrowLink href="mailto:contact@just-grassy.com">
-                    Ask about this project
+                    {t("Ask about this project")}
                   </ArrowLink>
                 )}
                 {resources.map(([name, url]) => (
                   <ArrowLink key={name} href={url!}>
-                    {(
+                    {t((
                       {
                         github: "GitHub source",
                         manuscript: ddf ? "Read the report (PDF)" : "Read the illustrated manuscript (PDF)",
@@ -297,28 +300,28 @@ export function CaseStudy({
                             ? "Author’s LinkedIn project account"
                             : "Public project account",
                       } as Record<string, string>
-                    )[name] || name}
+                    )[name] || name)}
                   </ArrowLink>
                 ))}
               </div>
               <ResearchSourceLinks slug={p.slug} />
               <p className="source-note">
-                {ges
+                {t(ges
                   ? "Source: Muwon Lee, GES, Research Square v1 · DOI 10.21203/rs.3.rs-10822671/v1 · CC BY 4.0. Figures reproduced from the original manuscript."
-                  : ddf ? "Muwon Lee, EngrXiv preprint v1, posted 8 November 2026 · DOI 10.31224/8747 · CC BY 4.0. The numerical tables shown here are transcribed from the original IESBJ report; implementation details are checked against the public DDF repository. Simulation results are distinct from physical validation." : hasResearchDocument(p.slug) ? "Content checked against the original report and linked implementation where available. Reported simulation or dataset results are distinct from physical validation." : "Content follows the existing portfolio" +
+                  : ddf ? "Muwon Lee, EngrXiv preprint v1, posted 8 November 2026 · DOI 10.31224/8747 · CC BY 4.0. The numerical tables shown here are transcribed from the original IESBJ report; implementation details are checked against the public DDF repository. Simulation results are distinct from physical validation." : hasResearchDocument(p.slug) ? "Content checked against the original report and linked implementation where available. Reported simulation or dataset results are distinct from physical validation." : t("Content follows the existing portfolio") +
                     (p.slug === "borderless"
-                      ? " and the author’s linked public project post"
+                      ? t(" and the author’s linked public project post")
                       : "") +
                     (resources.length
-                      ? ". Explore the original resources for further details."
-                      : ". Additional technical material has not been linked publicly; get in touch to discuss the project.")}
+                      ? t(". Explore the original resources for further details.")
+                      : t(". Additional technical material has not been linked publicly; get in touch to discuss the project.")))}
               </p>
             </section>
           </article>
         </div>
         <div className="case-end">
-          <span className="mono">KEEP EXPLORING</span>
-          <ArrowLink href={`/${category}`}>Back to {category}</ArrowLink>
+          <span className="mono">{t("KEEP EXPLORING")}</span>
+          <ArrowLink href={`/${category}`}>{t("Back to")} {category}</ArrowLink>
         </div>
       </div>
     </main>

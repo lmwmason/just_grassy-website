@@ -1,5 +1,7 @@
 "use client";
+import { useTranslation } from "@/components/language";
 import Link from "next/link";
+import { LanguageToggle } from "@/components/language";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 const items = [
@@ -8,6 +10,7 @@ const items = [
   ["/#contact", "CONTACT"],
 ];
 export function Navigation() {
+  const t = useTranslation();
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -50,17 +53,18 @@ export function Navigation() {
                   : undefined
               }
             >
-              {label}
+              {t(label)}
             </Link>
           ))}
         </nav>
+        <LanguageToggle />
         <button
           className="menu-toggle"
           onClick={toggle}
           aria-expanded={open}
           aria-controls="mobile-menu"
         >
-          Menu <span aria-hidden="true">＋</span>
+          {t("Menu")} <span aria-hidden="true">＋</span>
         </button>
       </header>
       <dialog
@@ -77,10 +81,9 @@ export function Navigation() {
         }}
       >
         <div className="mobile-menu-head">
-          <span className="mono">EXPLORE THE INDEX</span>
+          <span className="mono">{t("EXPLORE THE INDEX")}</span>
           <button onClick={toggle} aria-label="Close navigation">
-            Close ×
-          </button>
+            {t("Close ×")} </button>
         </div>
         <nav aria-label="Mobile navigation">
           {items.map(([href, label], i) => (
@@ -94,14 +97,13 @@ export function Navigation() {
               aria-current={path === href ? "page" : undefined}
             >
               <span className="mono">0{i + 1}</span>
-              {label}
+              {t(label)}
               <span>↗</span>
             </Link>
           ))}
         </nav>
         <a className="text-link" href="mailto:contact@just-grassy.com">
-          contact@just-grassy.com ↗
-        </a>
+          contact@just-grassy.com ↗ </a>
       </dialog>
     </>
   );

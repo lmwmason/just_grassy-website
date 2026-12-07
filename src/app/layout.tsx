@@ -7,6 +7,7 @@ import { Navigation } from "@/components/exhibition/navigation";
 import { Footer } from "@/components/exhibition/shared";
 import { RouteScroll } from "@/components/exhibition/route-scroll";
 import { Analytics } from "@vercel/analytics/react";
+import { LanguageProvider } from "@/components/language";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -98,18 +99,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="de">
       <body
         className={`${inter.variable} ${space.variable} ${mono.variable} ${geist.variable}`}
       >
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <RouteScroll />
+        <LanguageProvider><RouteScroll />
         <Navigation />
         {children}
         <Footer />
-        <Analytics />
+        <Analytics /></LanguageProvider>
       </body>
     </html>
   );

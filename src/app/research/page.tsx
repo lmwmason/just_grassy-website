@@ -9,7 +9,7 @@ export default function Page() {
       category="RESEARCH"
       title="Questions worth pursuing"
       description="Flight dynamics, terrain interaction, and passive descent. Independent work grounded in models, simulation, and careful interpretation."
-      projects={researchProjects}
+      projects={researchProjects.map(p => ({ ...p, icon: undefined })) as unknown as typeof researchProjects}
     />
   );
 }

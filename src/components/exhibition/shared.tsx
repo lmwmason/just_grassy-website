@@ -1,3 +1,5 @@
+"use client";
+import { useTranslation } from "@/components/language";
 import Link from "next/link";
 import Image from "next/image";
 export function ArrowLink({
@@ -9,6 +11,7 @@ export function ArrowLink({
   children: React.ReactNode;
   className?: string;
 }) {
+  const t = useTranslation();
   return (
     <Link href={href} className={`text-link ${className}`}>
       {children}
@@ -23,6 +26,7 @@ export function Eyebrow({
   children: React.ReactNode;
   index?: string;
 }) {
+  const t = useTranslation();
   return (
     <div className="eyebrow">
       {index && <span>{index} /</span>}
@@ -31,6 +35,7 @@ export function Eyebrow({
   );
 }
 export function Footer() {
+  const t = useTranslation();
   const socials = [
     ["GitHub", "https://github.com/lmwmason"],
     ["LinkedIn", "https://www.linkedin.com/in/lee-muwon/"],
@@ -45,14 +50,15 @@ export function Footer() {
         <Link href="/about">MUWON LEE</Link>
       </div>
       <div className="inner-footer-columns">
-        <div><p>Email</p><a href="mailto:contact@just-grassy.com">contact@just-grassy.com</a><p>Location</p><span>South Korea</span></div>
-        <div className="inner-socials"><p>Social</p>{socials.map(([label,href])=><a key={label} href={href}>{label}<span aria-hidden="true">↗</span></a>)}</div>
-        <div><p>Research & engineering<br />by <Link href="/about">Muwon Lee</Link></p><span>© {new Date().getFullYear()}</span><nav aria-label="Explore"><Link href="/research">Research</Link><Link href="/engineering">Engineering</Link><Link href="/writing">Writing</Link><Link href="/about">About</Link></nav></div>
+        <div><p>{t("Email")}</p><a href="mailto:contact@just-grassy.com">contact@just-grassy.com</a><p>{t("Location")}</p><span>{t("South Korea")}</span></div>
+        <div className="inner-socials"><p>{t("Social")}</p>{socials.map(([label,href])=><a key={label} href={href}>{label}<span aria-hidden="true">↗</span></a>)}</div>
+        <div><p>{t("Research & engineering")}<br />{t("by")} <Link href="/about">Muwon Lee</Link></p><span>© {new Date().getFullYear()}</span><nav aria-label="Explore"><Link href="/research">{t("Research")}</Link><Link href="/engineering">{t("Engineering")}</Link><Link href="/writing">{t("Writing")}</Link><Link href="/about">{t("About")}</Link></nav></div>
       </div>
     </footer>
   );
 }
 export function BookFeature() {
+  const t = useTranslation();
   return (
     <section className="book-feature wrap">
       <div className="book-display">
@@ -64,40 +70,33 @@ export function BookFeature() {
           sizes="(max-width: 700px) 220px, 280px"
         />
         <span className="mono book-caption">
-          FROM THE WORKBENCH TO THE PAGE.
-        </span>
+          {t("FROM THE WORKBENCH TO THE PAGE.")} </span>
       </div>
       <div className="book-copy">
-        <Eyebrow index="05">IN PRINT</Eyebrow>
+        <Eyebrow index="05">{t("IN PRINT")}</Eyebrow>
         <h2 lang="ko">
           레지스터부터
           <br />
-          시작하는 MCU 개발
-        </h2>
+          시작하는 MCU 개발 </h2>
         <p className="book-translation">
-          MCU development, starting from the registers.
-        </p>
+          {t("MCU development, starting from the registers.")} </p>
         <p>
-          Understanding the hardware beneath the abstraction. A guide from
-          memory maps and GPIO to clocks and interrupts.
-        </p>
+          {t("Understanding the hardware beneath the abstraction. A guide from memory maps and GPIO to clocks and interrupts.")} </p>
         <dl className="book-facts">
           <div>
-            <dt>AUTHOR</dt>
+            <dt>{t("AUTHOR")}</dt>
             <dd>이무원 · Muwon Lee</dd>
           </div>
           <div>
-            <dt>EDITION</dt>
-            <dd>Available on BOOKK</dd>
+            <dt>{t("EDITION")}</dt>
+            <dd>{t("Available on BOOKK")}</dd>
           </div>
         </dl>
         <div className="link-row">
           <ArrowLink href="/writing/register-level-mcu-development">
-            Explore the book
-          </ArrowLink>
+            {t("Explore the book")} </ArrowLink>
           <ArrowLink href="https://bookk.co.kr/bookStore/6ae49f317492140f131e6cbd">
-            Preview & purchase
-          </ArrowLink>
+            {t("Preview & purchase")} </ArrowLink>
         </div>
       </div>
     </section>

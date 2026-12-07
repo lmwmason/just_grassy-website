@@ -1,3 +1,4 @@
+import { useLanguage } from "@/components/language";
 import { config } from "./config";
 
 const getDisplayYear = (period: string) => {
@@ -9,12 +10,14 @@ const getDisplayYear = (period: string) => {
 };
 
 const Career = () => {
+  const { language } = useLanguage();
+  const descriptions = ["Ich bin NANDA SHAPERS Ambassador und Seeed Techsmith und arbeite an Forschung und Embedded-Systemen.", "Forschung zur Schätzung des Bodeneffekts über unebenem Gelände anhand bordeigener Sensoren, veröffentlicht als Preprint.", "Drohnenfirmware für extreme Umgebungen, eine eigene BEC-Platine und autonome Drohneninfrastruktur.", "Ein Buch über MCU-Entwicklung auf Registerebene und eine Artikelserie über STM32-LL-Treiber.", "STM32-Firmware für Delibot, Beiträge zu cbgpu und Teilnahme an FTC-Robotik.", "Gründung von Safe Fire und BuildIt sowie Entwicklung und Betrieb der Forschungsplattform IESBJ."];
   return (
     <div className="career-section section-container">
       <div className="career-container">
         <h2>
-          My career <span>&</span>
-          <br /> experience
+          {language === "de" ? "Mein Weg" : "My career"} <span>&</span>
+          <br /> {language === "de" ? "Erfahrung" : "experience"}
         </h2>
         <div className="career-info">
           <div className="career-timeline">
@@ -29,7 +32,7 @@ const Career = () => {
                 </div>
                 <h3>{getDisplayYear(exp.period)}</h3>
               </div>
-              <p>{exp.description}</p>
+              <p>{language === "de" ? descriptions[index] : exp.description}</p>
             </div>
           ))}
         </div>

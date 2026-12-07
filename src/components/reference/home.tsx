@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { LanguageToggle, useLanguage, useTranslation } from "@/components/language";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
@@ -119,6 +120,9 @@ function TechStack() {
 }
 
 export default function ReferenceHome() {
+  const t = useTranslation();
+  const { language } = useLanguage();
+  const de = language === "de";
   const root = useRef<HTMLElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const [desktop, setDesktop] = useState(false);
@@ -286,12 +290,12 @@ export default function ReferenceHome() {
         <a href={`mailto:${config.contact.email}`} className="navbar-connect">
           {config.contact.email}
         </a>
-        <nav aria-label="Main navigation">
+        <div className="home-nav-group"><nav aria-label="Main navigation">
           <ul>
             {[
-              ["#about", "ABOUT"],
-              ["#work", "WORK"],
-              ["#contact", "CONTACT"],
+              ["#about", de ? "ÜBER MICH" : "ABOUT"],
+              ["#work", de ? "PROJEKTE" : "WORK"],
+              ["#contact", de ? "KONTAKT" : "CONTACT"],
             ].map(([href, text]) => (
               <li key={href}>
                 <a href={href} data-href={href}>
@@ -301,6 +305,7 @@ export default function ReferenceHome() {
             ))}
           </ul>
         </nav>
+        <LanguageToggle /></div>
       </header>
       <div className="landing-circle1" aria-hidden="true" />
       <div className="landing-circle2" aria-hidden="true" />
@@ -351,17 +356,17 @@ export default function ReferenceHome() {
         <section className="landing-section" id="landingDiv">
           <div className="landing-container">
             <div className="landing-intro">
-              <h2><AnimatedWords text="Hello! I’m"/></h2>
+              <h2><AnimatedWords text={de ? "Hallo! Ich bin" : "Hello! I’m"}/></h2>
               <h1><AnimatedWords text={"MUWON\nLEE"}/></h1>
-              <p className="personal-signature">Firmware on the bench.<br />Ideas in flight.</p>
+              <p className="personal-signature">{de ? "Firmware auf der Werkbank." : "Firmware on the bench."}<br />{de ? "Ideen im Flug." : "Ideas in flight."}</p>
             </div>
             <div className="landing-info">
-              <h3><AnimatedWords text="A"/></h3>
+              <h3><AnimatedWords text={de ? "" : "A"}/></h3>
               <h2 className="landing-info-h2">
-                <div className="landing-h2-1">RESEARCHER</div>
+                <div className="landing-h2-1">{de ? "FORSCHER" : "RESEARCHER"}</div>
               </h2>
               <h2>
-                <div className="landing-h2-info"><AnimatedWords text="EMBEDDED ENGINEER"/></div>
+                <div className="landing-h2-info"><AnimatedWords text={de ? "EMBEDDED-ENTWICKLER" : "EMBEDDED ENGINEER"}/></div>
               </h2>
             </div>
             <div className="mobile-photo">
@@ -379,7 +384,7 @@ export default function ReferenceHome() {
         <section className="work-section" id="work">
           <div className="work-container section-container">
             <h2>
-              My <span>Work</span>
+              {de ? "Meine" : "My"} <span>{de ? "Projekte" : "Work"}</span>
             </h2>
             <div className="work-flex">
               {selectedProjects.map((project, index) => (
@@ -389,12 +394,12 @@ export default function ReferenceHome() {
                       <h3>0{index + 1}</h3>
                       <div>
                         <h4>
-                          <Link href={project.link}>{project.title}</Link>
+                          <Link href={project.link}>{t(project.title)}</Link>
                         </h4>
-                        <p>{project.category}</p>
+                        <p>{t(project.category)}</p>
                       </div>
                     </div>
-                    <h4>Tools and features</h4>
+                    <h4>{de ? "Werkzeuge und Funktionen" : "Tools and features"}</h4>
                     <p>{project.technologies}</p>
                   </div>
                   <div className="work-image">
@@ -412,10 +417,10 @@ export default function ReferenceHome() {
               ))}
               <div className="work-box work-box-cta">
                 <div className="see-all-works">
-                  <h3>Want to see more?</h3>
-                  <p>Explore all {projects.length} projects, research, and publications</p>
+                  <h3>{de ? "Neugierig auf mehr?" : "Want to see more?"}</h3>
+                  <p>{de ? `Entdecke alle ${projects.length} Projekte, Forschungsarbeiten und Publikationen` : `Explore all ${projects.length} projects, research, and publications`}</p>
                   <Link href="/myworks" className="see-all-btn">
-                    See All Works →
+                    {de ? "Alle Projekte ansehen →" : "See All Works →"}
                   </Link>
                 </div>
               </div>
@@ -426,13 +431,13 @@ export default function ReferenceHome() {
         <div className="cta-section">
           <div className="cta-buttons">
             <Link href="/myworks" className="cta-btn cta-btn-play">
-              All Projects →
+              {de ? "Alle Projekte →" : "All Projects →"}
             </Link>
             <a
               href={`mailto:${config.contact.email}`}
               className="cta-btn cta-btn-hire"
             >
-              Contact Me →
+              {de ? "Kontakt →" : "Contact Me →"}
             </a>
           </div>
         </div>
@@ -456,8 +461,8 @@ export default function ReferenceHome() {
                     {config.contact.email}
                   </a>
                 </p>
-                <h4>Location</h4>
-                <p>South Korea</p>
+                <h4>{de ? "Standort" : "Location"}</h4>
+                <p>{de ? "Südkorea" : "South Korea"}</p>
               </div>
               <div className="contact-box">
                 <h4>Social</h4>

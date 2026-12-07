@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "@/components/language";
 import { useEffect, useRef, useState } from "react";
 export function ReadingProgress() {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,6 +16,7 @@ export function ReadingProgress() {
   return <div className="reading-progress" ref={ref} aria-hidden="true" />;
 }
 export function CopyCode({ code, label = "C / ILLUSTRATIVE PSEUDOCODE" }: { code: string; label?: string }) {
+  const t = useTranslation();
   const [message, setMessage] = useState("Copy code");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
@@ -35,8 +37,8 @@ export function CopyCode({ code, label = "C / ILLUSTRATIVE PSEUDOCODE" }: { code
   return (
     <div className="code-block">
       <div>
-        <span className="mono">{label}</span>
-        <button onClick={copy}>{message}</button>
+        <span className="mono">{t(label)}</span>
+        <button onClick={copy}>{t(message)}</button>
       </div>
       <pre>
         <code>
@@ -67,12 +69,13 @@ export function ExpandFigure({
   children: React.ReactNode;
   label: string;
 }) {
+  const t = useTranslation();
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
       <figure className="expandable-figure">
         {children}
-        <button className="figure-expand-button" aria-label={`Expand: ${label}`} onClick={() => ref.current?.showModal()}>↗</button>
+        <button className="figure-expand-button" aria-label={`${t("Expand")}: ${t(label)}`} onClick={() => ref.current?.showModal()}>↗</button>
       </figure>
       <dialog
         aria-label={label}
@@ -83,7 +86,7 @@ export function ExpandFigure({
         }}
       >
         <button className="dialog-close" onClick={() => ref.current?.close()}>
-          Close ×
+          {t("Close")} ×
         </button>
         {children}
 
