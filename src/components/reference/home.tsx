@@ -68,7 +68,7 @@ function TechStack() {
   }, []);
   const tools = techStack.flatMap((c) => c.items);
   let cursor = 0;
-  const rows = [9, 8, 7, 6, 5, 4, 4].map((n) => {
+  const rows = [9, 8, 7, 6, 5, 5, 4].map((n) => {
     const row = tools.slice(cursor, cursor + n);
     cursor += n;
     return row;

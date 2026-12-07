@@ -38,6 +38,7 @@ import {
 import {
   SiC,
   SiCplusplus,
+  SiRust,
   SiPython,
   SiStmicroelectronics,
   SiEspressif,
@@ -438,6 +439,7 @@ export const techStack: TechCategory[] = [
     title: "Languages",
     icon: Terminal,
     items: [
+      { name: "Rust", icon: SiRust },
       { name: "C", icon: SiC },
       { name: "C++", icon: SiCplusplus },
       { name: "Python", icon: SiPython },
