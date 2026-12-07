@@ -559,6 +559,7 @@ body:has(.reference-portfolio) {
 .reference-portfolio .about-section {overflow:clip;}
 
 .reference-portfolio .navbar-title {display:flex;align-items:center;gap:12px;text-decoration:none;}
+@media (min-width:900px) and (max-width:1400px) {.reference-portfolio .navbar-connect {display:none;}}
 .brand-handle {font:500 16px/1.2 var(--font-geist),sans-serif;letter-spacing:-.03em;color:#eae5ec;}
 .brand-handle > span {color:#ffb6c4;}
 .reference-portfolio .personal-signature {font-size:13px;line-height:1.65;font-weight:400;letter-spacing:.025em;margin:22px 0 0;color:#bfb6c7;}

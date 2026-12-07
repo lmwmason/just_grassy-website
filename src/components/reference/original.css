@@ -2019,6 +2019,7 @@
   max-width: var(--cMaxWidth);
   width: var(--cWidth);
   justify-content: space-between;
+  align-items: center;
   padding: 15px 0;
   margin-bottom: -80px;
   box-sizing: border-box;

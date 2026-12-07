@@ -2245,7 +2245,7 @@ button:focus-visible {
 .language-toggle button { min-width:36px; min-height:34px; border:0; border-radius:999px; padding:0 7px; background:transparent; color:#ddd; font:600 11px/1 inherit; cursor:pointer; }
 .language-toggle button[aria-pressed="true"] { background:#f3d9df; color:#171319; }
 .language-toggle button:focus-visible { outline:2px solid white; outline-offset:2px; }
-.home-nav-group { display:flex; align-items:flex-start; gap:clamp(12px,2vw,32px); }
+.home-nav-group { display:flex; align-items:center; gap:clamp(12px,2vw,32px); }
 body:not(:has(.reference-portfolio)) .site-header { grid-template-columns:1fr 1fr auto auto; gap:20px; }
 @media(max-width:760px) { body:not(:has(.reference-portfolio)) .site-header { gap:10px; } body:not(:has(.reference-portfolio)) .site-header .language-toggle { margin-left:auto; } .home-nav-group { gap:8px; } .language-toggle button { min-width:32px; min-height:32px; } }
 
