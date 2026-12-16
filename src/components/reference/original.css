@@ -967,6 +967,13 @@
     font-size: 75px;
   }
 }
+/* Keep "EMBEDDED-ENTWICKLER" inside the viewport: text starts at 66-70% of width. */
+@media screen and (min-width: 1025px) {
+  .reference-portfolio .landing-info h2:not(.landing-info-h2) {
+    font-size: clamp(26px, calc(3.2vw - 8px), 65px);
+    line-height: 1.1;
+  }
+}
 .reference-portfolio .icons-section {
   position: fixed;
   max-width: var(--cMaxWidth);
