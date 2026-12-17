@@ -398,6 +398,13 @@ export const middleSchoolTimeline: TimelineEntry[] = [
  */
 export const certificates: Certificate[] = [
   {
+    slug: "ralphthon-physical-2026",
+    title: "Ralphthon Physical — Track 01 Completion",
+    issuer: "Team Attention",
+    date: "Dec 2026",
+    image: "/certificates/ralphthon-physical-2026.jpg",
+  },
+  {
     slug: "claude-code-in-action",
     title: "Claude Code in Action",
     issuer: "Anthropic",
